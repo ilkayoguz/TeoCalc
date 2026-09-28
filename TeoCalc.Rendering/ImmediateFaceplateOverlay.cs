@@ -13,7 +13,7 @@ public static class ImmediateFaceplateOverlay
 {
   private static bool s_visible;
   private static bool s_chordWasDown;
-  private static IForm? s_pilot;
+  private static ITeoPortrayal? s_pilot;
 
   public static void ProcessToggle(IKeyboard? keyboard)
   {
