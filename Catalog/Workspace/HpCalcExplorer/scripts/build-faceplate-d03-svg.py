@@ -217,16 +217,24 @@ def build(d03_path: Path = D03, out_svg: Path = OUT_SVG, out_layout: Path = OUT_
     )
 
     layout = {
-        "source": "D03.png",
-        "viewBox": [W, H],
-        "faceOrigin": [FX, 24],
-        "faceSize": [FW, 813],
-        "bands": [{"id": b[0], "y": b[1], "h": b[2] - b[1] + 1} for b in bands],
-        "switchTrack": switch_track,
-        "keys": keys,
-        "notes": {
-            "svg": "Solid faceplate only; keys/switches are runtime overlays.",
-            "switchHoles": "Not punched in D03; use switchTrack bounds for slot art.",
+        "Source": "D03.png",
+        "ViewBox": [W, H],
+        "FaceOrigin": [FX, 24],
+        "FaceSize": [FW, 813],
+        "Bands": [{"Id": b[0], "Y": b[1], "H": b[2] - b[1] + 1} for b in bands],
+        "SwitchTrack": {
+            "X": switch_track["x"],
+            "Y": switch_track["y"],
+            "W": switch_track["w"],
+            "H": switch_track["h"],
+        },
+        "Keys": [
+            {("Id" if k == "id" else k[:1].upper() + k[1:]): v for k, v in key.items()}
+            for key in keys
+        ],
+        "Notes": {
+            "Svg": "Solid faceplate only; keys/switches are runtime overlays.",
+            "SwitchHoles": "Not punched in D03; use SwitchTrack bounds for slot art.",
         },
     }
 
