@@ -71,7 +71,7 @@ public static class CalculatorLauncherView
     openSelected |= DrawIconGrid(launcher, content.Width - metrics.PadX * 2f, metrics);
     ImGui.PopClipRect();
 
-    if (NavPointerStyle.WantsHandCursor || ImGuiPointerStyle.WantsHandCursor)
+    if (NavPointerStyle.WantsHandCursor || ImGuiPointerStyle.IsWantsHandCursor)
     {
       CalcFaceplatePointer.RequestHandCursor();
       ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -324,14 +324,14 @@ public static class CalculatorLauncherView
 
     CalcAppTheme.EnsureInitialized();
     ThemePalette palette = CalcAppTheme.Current;
-    ThemeColor accent = palette.Get(ThemeTokens.AccentColor);
+    ThemeColor accent = palette.Get(ThemeTokens.ButtonEnabledValidLeaveBackgroundColor);
     float fillA = selected ? 0.34f : hovered ? 0.20f : 0.13f;
     uint fill = ImGui.ColorConvertFloat4ToU32(new Vector4(accent.R, accent.G, accent.B, fillA));
     uint ring = selected
-      ? CalcAppThemeColors.ToImGui(palette, ThemeTokens.AccentColor)
+      ? CalcAppThemeColors.ToImGui(palette, ThemeTokens.ButtonEnabledValidLeaveBackgroundColor)
       : focused
-        ? CalcAppThemeColors.ToImGui(palette, ThemeTokens.TextAccentColor)
-        : CalcAppThemeColors.ToImGui(palette, ThemeTokens.PanelBorderColor);
+        ? CalcAppThemeColors.ToImGui(palette, ThemeTokens.ButtonEnabledValidLeaveBackgroundColor)
+        : CalcAppThemeColors.ToImGui(palette, ThemeTokens.PanelEnabledValidLeaveBorderColor);
     draw.AddRectFilled(tileMin, tileMax, fill, radius);
     draw.AddRect(tileMin, tileMax, ring, radius, ImDrawFlags.RoundCornersAll, selected ? 2f : 1.25f);
   }

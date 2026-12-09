@@ -252,6 +252,7 @@ public static class CalcSettingsModal
           _gl = _window.CreateOpenGL();
           _input = _window.CreateInput();
           _controller = new ImGuiController(_gl, _window, _input, onConfigureIO: CalcFaceplateFonts.Configure);
+          CalcWindowIcon.TryApply(_window);
           BeginEditSession();
           _loaded = true;
         }
@@ -385,9 +386,9 @@ public static class CalcSettingsModal
       ThemePalette palette = CalcAppTheme.Current;
       bool reset = ImGuiModalHost.Button(palette, DialogButtonRole.Neutral, CalcUiText.Default(uiLang), footerBtn);
       ImGui.SameLine();
-      bool cancel = ImGuiModalHost.Button(palette, DialogButtonRole.Neutral, CalcUiText.Cancel(uiLang), footerBtn);
-      ImGui.SameLine();
       bool ok = ImGuiModalHost.Button(palette, DialogButtonRole.Affirmative, CalcUiText.Ok(uiLang), footerBtn);
+      ImGui.SameLine();
+      bool cancel = ImGuiModalHost.Button(palette, DialogButtonRole.Neutral, CalcUiText.Cancel(uiLang), footerBtn);
 
       if (ok)
       {
@@ -598,6 +599,14 @@ public static class CalcSettingsModal
       CalcUserSettingsStore.SaveLanguagePreference(form.Language);
       CalcAppTheme.SetPreference(form.Theme, persist: false);
       CalcLocalization.SetPreference(form.Language, persist: true);
+    }
+
+    public void Clear()
+    {
+      CalcUserSettingsStore.SaveAppThemePreference(AppThemePreference.System);
+      CalcUserSettingsStore.SaveLanguagePreference(LanguagePreference.System);
+      CalcAppTheme.SetPreference(AppThemePreference.System, persist: false);
+      CalcLocalization.SetPreference(LanguagePreference.System, persist: true);
     }
   }
 
