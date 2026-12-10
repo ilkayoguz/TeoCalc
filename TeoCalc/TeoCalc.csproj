@@ -9,7 +9,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <ApplicationIcon>App.ico</ApplicationIcon>
@@ -57,6 +57,8 @@
     <MakeDir Directories="$(OutDir)Assets" />
     <Copy SourceFiles="App.ico" DestinationFiles="$(OutDir)Assets\App.ico" SkipUnchangedFiles="true" />
     <Copy SourceFiles="App.ico" DestinationFiles="$(OutDir)TeoCalc.ico" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="App.Soft1.ico" DestinationFiles="$(OutDir)Assets\App.Soft1.ico" SkipUnchangedFiles="true" Condition="Exists('App.Soft1.ico')" />
+    <Copy SourceFiles="App.Soft1.ico" DestinationFiles="$(OutDir)TeoCalc.Soft1.ico" SkipUnchangedFiles="true" Condition="Exists('App.Soft1.ico')" />
   </Target>
   <Target Name="CopyTeoCalcAppIconToPublish" AfterTargets="Publish" Condition="'$(PublishDir)' != ''">
     <PropertyGroup>
@@ -65,6 +67,8 @@
     <MakeDir Directories="$(_PubOut)Assets" />
     <Copy SourceFiles="App.ico" DestinationFiles="$(_PubOut)Assets\App.ico" SkipUnchangedFiles="true" />
     <Copy SourceFiles="App.ico" DestinationFiles="$(_PubOut)TeoCalc.ico" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="App.Soft1.ico" DestinationFiles="$(_PubOut)Assets\App.Soft1.ico" SkipUnchangedFiles="true" Condition="Exists('App.Soft1.ico')" />
+    <Copy SourceFiles="App.Soft1.ico" DestinationFiles="$(_PubOut)TeoCalc.Soft1.ico" SkipUnchangedFiles="true" Condition="Exists('App.Soft1.ico')" />
   </Target>
 
   <Target Name="CopyPanamatikSources" AfterTargets="Build">

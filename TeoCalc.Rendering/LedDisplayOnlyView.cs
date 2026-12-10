@@ -19,7 +19,7 @@ public static class LedDisplayOnlyView
       session.Model.Family,
       session.Model.Model);
     CalcChassisMetrics metrics = CalcChassisGeometry.Fit(available, layout);
-    System.Numerics.Vector2 origin = ImGui.GetWindowPos() + ImGui.GetWindowContentRegionMin();
+    System.Numerics.Vector2 origin = ImGui.GetCursorScreenPos();
     ImDrawListPtr draw = ImGui.GetWindowDrawList();
 
     ImGui.Dummy(new System.Numerics.Vector2(metrics.Width, metrics.Height));

@@ -47,7 +47,7 @@ public static class CalcRomWatchPane
     float childH = height > 0f
       ? height
       : MathF.Max(120f, ImGui.GetContentRegionAvail().Y);
-    if (!ImGui.BeginChild("##rom-watch", new Vector2(0f, childH), ImGuiChildFlags.Border))
+    if (!ImGui.BeginChild("##rom-watch", new Vector2(0f, childH), ImGuiChildFlags.Borders))
     {
       ImGui.EndChild();
       return;

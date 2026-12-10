@@ -89,7 +89,7 @@ public static class StudioDualTextEditor
     float gap = ImGui.GetStyle().ItemSpacing.X;
     float half = MathF.Max(120f, (ImGui.GetContentRegionAvail().X - gap) * 0.5f);
 
-    ImGui.BeginChild("##dual-machine-col", new Vector2(half, availY), ImGuiChildFlags.Border);
+    ImGui.BeginChild("##dual-machine-col", new Vector2(half, availY), ImGuiChildFlags.Borders);
     ImGui.TextDisabled("Machine");
     float editH = MathF.Max(40f, ImGui.GetContentRegionAvail().Y);
     DrawPaneEditor(
@@ -102,7 +102,7 @@ public static class StudioDualTextEditor
     ImGui.EndChild();
 
     ImGui.SameLine();
-    ImGui.BeginChild("##dual-keys-col", new Vector2(half, availY), ImGuiChildFlags.Border);
+    ImGui.BeginChild("##dual-keys-col", new Vector2(half, availY), ImGuiChildFlags.Borders);
     ImGui.TextDisabled("Keys");
     editH = MathF.Max(40f, ImGui.GetContentRegionAvail().Y);
     DrawPaneEditor(
@@ -317,7 +317,7 @@ public static class StudioDualTextEditor
       s_activePane == Pane.Machine ? "Machine completions" : "Keys completions");
     float rowH = ImGui.GetTextLineHeightWithSpacing();
     float height = MathF.Min(rowH * 8f, rowH * (s_completionMatches.Count + 0.5f));
-    if (!ImGui.BeginChild("##dual-completions", new Vector2(-1f, height), ImGuiChildFlags.Border))
+    if (!ImGui.BeginChild("##dual-completions", new Vector2(-1f, height), ImGuiChildFlags.Borders))
     {
       ImGui.EndChild();
       return;

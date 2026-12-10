@@ -106,7 +106,7 @@ public static class CalcCardFilePicker
     ImGui.BeginChild(
       "##picker-list",
       new Vector2(0f, -ImGui.GetFrameHeightWithSpacing() * 1.6f),
-      ImGuiChildFlags.Border);
+      ImGuiChildFlags.Borders);
 
     if (s_files.Length == 0)
     {

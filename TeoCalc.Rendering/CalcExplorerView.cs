@@ -53,7 +53,7 @@ public static class CalcExplorerView
     ImGui.TextDisabled("(firmware)");
     ImGui.PushStyleColor(ImGuiCol.ChildBg, 0);
     ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, System.Numerics.Vector2.Zero);
-    ImGui.BeginChild("calculator", new System.Numerics.Vector2(0, 0), ImGuiChildFlags.Border);
+    ImGui.BeginChild("calculator", new System.Numerics.Vector2(0, 0), ImGuiChildFlags.Borders);
     if (ImGui.IsWindowHovered() && ImGui.IsMouseClicked(ImGuiMouseButton.Left))
     {
       ImGui.SetWindowFocus();
@@ -183,7 +183,7 @@ public static class CalcExplorerView
   private static void DrawMicrocodePanel(CalcExplorerSession session)
   {
     ImGui.Text("Microcode ROM (.mlist)");
-    ImGui.BeginChild("microcode", new System.Numerics.Vector2(0, 0), ImGuiChildFlags.Border);
+    ImGui.BeginChild("microcode", new System.Numerics.Vector2(0, 0), ImGuiChildFlags.Borders);
 
     if (session.Map is null)
     {
@@ -240,7 +240,7 @@ public static class CalcExplorerView
   private static void DrawProgramPanel(CalcExplorerSession session)
   {
     ImGui.Text("User program");
-    ImGui.BeginChild("program", new System.Numerics.Vector2(0, 0), ImGuiChildFlags.Border);
+    ImGui.BeginChild("program", new System.Numerics.Vector2(0, 0), ImGuiChildFlags.Borders);
 
     if (!session.SupportsCardProgram && session.Model.Program is null)
     {

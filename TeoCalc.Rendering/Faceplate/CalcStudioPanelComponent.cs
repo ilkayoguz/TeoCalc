@@ -102,9 +102,9 @@ public static class CalcStudioPanelComponent
     Vector2 p1 = p0 + size + pad * 2f;
     ImDrawListPtr draw = ImGui.GetForegroundDrawList();
     ThemePalette palette = CalcAppTheme.Current;
-    draw.AddRectFilled(p0, p1, CalcAppThemeColors.ToImGui(palette, ThemeTokens.TooltipBackColor), 4f);
-    draw.AddRect(p0, p1, CalcAppThemeColors.ToImGui(palette, ThemeTokens.TooltipBorderColor), 4f);
-    draw.AddText(p0 + pad, CalcAppThemeColors.ToImGui(palette, ThemeTokens.TooltipTextColor), s_statusBalloon);
+    draw.AddRectFilled(p0, p1, CalcAppThemeColors.ToImGui(palette, ThemeTokens.TooltipEnabledValidLeaveBackgroundColor), 4f);
+    draw.AddRect(p0, p1, CalcAppThemeColors.ToImGui(palette, ThemeTokens.TooltipEnabledValidLeaveBorderColor), 4f);
+    draw.AddText(p0 + pad, CalcAppThemeColors.ToImGui(palette, ThemeTokens.TooltipEnabledValidLeaveForegroundColor), s_statusBalloon);
   }
 
   public static void DrawInline(
@@ -204,7 +204,7 @@ public static class CalcStudioPanelComponent
       if (ImGui.BeginChild(
             "##studio-card-info",
             new Vector2(avail.X, height),
-            ImGuiChildFlags.Border,
+            ImGuiChildFlags.Borders,
             ImGuiWindowFlags.None))
       {
         StudioCardInfoPane.Draw(session);
@@ -224,7 +224,7 @@ public static class CalcStudioPanelComponent
       if (ImGui.BeginChild(
             "##studio-docs",
             new Vector2(avail.X, height),
-            ImGuiChildFlags.Border,
+            ImGuiChildFlags.Borders,
             ImGuiWindowFlags.None))
       {
         StudioDocsPane.Draw(session);
@@ -244,7 +244,7 @@ public static class CalcStudioPanelComponent
       if (ImGui.BeginChild(
             "##studio-rom",
             new Vector2(avail.X, height),
-            ImGuiChildFlags.Border,
+            ImGuiChildFlags.Borders,
             ImGuiWindowFlags.None))
       {
         ImGui.TextUnformatted("ROM");
@@ -268,7 +268,7 @@ public static class CalcStudioPanelComponent
       if (ImGui.BeginChild(
             "##studio-dual-text",
             new Vector2(avail.X, height),
-            ImGuiChildFlags.Border,
+            ImGuiChildFlags.Borders,
             ImGuiWindowFlags.None))
       {
         StudioDualTextEditor.Draw(session);
@@ -309,7 +309,7 @@ public static class CalcStudioPanelComponent
     if (ImGui.BeginChild(
           "##studio-code",
           new Vector2(codeWidth, height),
-          ImGuiChildFlags.Border,
+          ImGuiChildFlags.Borders,
           paneHostFlags))
     {
       if (ImGui.IsWindowHovered(
@@ -327,7 +327,7 @@ public static class CalcStudioPanelComponent
     if (ImGui.BeginChild(
           "##studio-fc",
           new Vector2(fcWidth, height),
-          ImGuiChildFlags.Border,
+          ImGuiChildFlags.Borders,
           paneHostFlags))
     {
       if (ImGui.IsWindowHovered(
@@ -466,7 +466,7 @@ public static class CalcStudioPanelComponent
     // Right-align transport when it fits; otherwise wrap to the next line (never
     // SameLine-pack into the Find controls — that overlaps on narrow Studio strips).
     float transportW = MeasureCompactDebugTransportWidth(session);
-    float rightX = ImGui.GetWindowContentRegionMax().X - transportW;
+    float rightX = ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - transportW;
     if (rightX > ImGui.GetCursorPosX() + 12f)
     {
       ImGui.SameLine(rightX);
@@ -1161,7 +1161,7 @@ public static class CalcStudioPanelComponent
     Vector2 size = height > 0f
       ? new Vector2(0f, height)
       : new Vector2(0f, MathF.Max(80f, ImGui.GetContentRegionAvail().Y));
-    if (ImGui.BeginChild("##studio-listing-only", size, ImGuiChildFlags.Border))
+    if (ImGui.BeginChild("##studio-listing-only", size, ImGuiChildFlags.Borders))
     {
       DrawCodePane(session, widths: null);
     }
