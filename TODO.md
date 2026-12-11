@@ -1,6 +1,6 @@
 # TeoCalc roadmap
 
-**Status: backlog clear** (2026-07-26). Open product tracks from this file are closed for the Studio / Debug / assists arc.
+**Status: backlog clear** (2026-09-07, **T34**). Open product tracks from this file are closed for the Studio / Debug / assists arc. No Calc clear-band work remains; opportunistic items stay outside this roadmap.
 
 ---
 

@@ -25,7 +25,7 @@ public static class StudioMnemonicPaint
     {
       CalcAppTheme.EnsureInitialized();
       return CalcAppTheme.Appearance == ThemeAppearance.Light
-        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, ThemeTokens.ShellContentPanelBackColor)
+        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, ThemeTokens.PanelEnabledValidLeaveBackgroundColor)
         : 0xFF2C3034u;
     }
   }
@@ -36,7 +36,7 @@ public static class StudioMnemonicPaint
     get
     {
       CalcAppTheme.EnsureInitialized();
-      return CalcAppThemeColors.ToImGui(CalcAppTheme.Current, ThemeTokens.TextColor);
+      return CalcAppThemeColors.ToImGui(CalcAppTheme.Current, ThemeTokens.FieldEnabledValidLeaveForegroundColor);
     }
   }
 
@@ -52,7 +52,7 @@ public static class StudioMnemonicPaint
     get
     {
       CalcAppTheme.EnsureInitialized();
-      ThemeColor c = CalcAppTheme.Current.Get(ThemeTokens.RowSelectedBackColor);
+      ThemeColor c = CalcAppTheme.Current.Get(ThemeTokens.TabCurrentEnabledValidLeaveBackgroundColor);
       float a = CalcAppTheme.Appearance == ThemeAppearance.Light ? 0.55f : 0.35f;
       return ImGui.ColorConvertFloat4ToU32(new System.Numerics.Vector4(c.R, c.G, c.B, a));
     }
@@ -64,7 +64,7 @@ public static class StudioMnemonicPaint
     get
     {
       CalcAppTheme.EnsureInitialized();
-      ThemeColor c = CalcAppTheme.Current.Get(ThemeTokens.ControlHoverBackColor);
+      ThemeColor c = CalcAppTheme.Current.Get(ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
       float a = CalcAppTheme.Appearance == ThemeAppearance.Light ? 0.70f : 0.40f;
       return ImGui.ColorConvertFloat4ToU32(new System.Numerics.Vector4(c.R, c.G, c.B, a));
     }
@@ -76,7 +76,7 @@ public static class StudioMnemonicPaint
     get
     {
       CalcAppTheme.EnsureInitialized();
-      ThemeColor c = CalcAppTheme.Current.Get(ThemeTokens.ControlActiveBackColor);
+      ThemeColor c = CalcAppTheme.Current.Get(ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
       float a = CalcAppTheme.Appearance == ThemeAppearance.Light ? 0.85f : 0.50f;
       return ImGui.ColorConvertFloat4ToU32(new System.Numerics.Vector4(c.R, c.G, c.B, a));
     }
@@ -89,7 +89,7 @@ public static class StudioMnemonicPaint
     {
       CalcAppTheme.EnsureInitialized();
       return CalcAppTheme.Appearance == ThemeAppearance.Light
-        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, ThemeTokens.ControlBackColor)
+        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, ThemeTokens.FieldEnabledValidLeaveBackgroundColor)
         : 0xFF3A3E42u;
     }
   }

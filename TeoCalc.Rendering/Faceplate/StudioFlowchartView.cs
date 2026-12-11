@@ -39,7 +39,7 @@ public static class StudioFlowchartView
     {
       CalcAppTheme.EnsureInitialized();
       return CalcAppTheme.Appearance == Teo.Theme.ThemeAppearance.Light
-        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, Teo.Theme.ThemeTokens.PanelBorderColor)
+        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, Teo.Theme.ThemeTokens.PanelEnabledValidLeaveBorderColor)
         : BorderDark;
     }
   }
@@ -50,7 +50,7 @@ public static class StudioFlowchartView
     {
       CalcAppTheme.EnsureInitialized();
       return CalcAppTheme.Appearance == Teo.Theme.ThemeAppearance.Light
-        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, Teo.Theme.ThemeTokens.AccentColor)
+        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, Teo.Theme.ThemeTokens.ButtonEnabledValidLeaveBackgroundColor)
         : BorderSelectedDark;
     }
   }
@@ -61,7 +61,7 @@ public static class StudioFlowchartView
     {
       CalcAppTheme.EnsureInitialized();
       return CalcAppTheme.Appearance == Teo.Theme.ThemeAppearance.Light
-        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, Teo.Theme.ThemeTokens.TextDisabledColor)
+        ? CalcAppThemeColors.ToImGui(CalcAppTheme.Current, Teo.Theme.ThemeTokens.FieldDisabledValidLeaveForegroundColor)
         : EdgeInkDark;
     }
   }

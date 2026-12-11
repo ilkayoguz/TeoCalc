@@ -14,8 +14,8 @@ public sealed class AppThemeSettingsTests
     Assert.IsTrue(Directory.Exists(dir), dir);
     ThemePack pack = ThemeCatalog.LoadDefault(dir);
     Assert.AreEqual("TeoTheme", pack.Id);
-    Assert.IsTrue(pack.Light.TryGet(ThemeTokens.TooltipTextColor, out ThemeColor lightTip));
-    Assert.IsTrue(pack.Dark.TryGet(ThemeTokens.TooltipTextColor, out ThemeColor darkTip));
+    Assert.IsTrue(pack.Light.TryGet(ThemeTokens.TooltipEnabledValidLeaveForegroundColor, out ThemeColor lightTip));
+    Assert.IsTrue(pack.Dark.TryGet(ThemeTokens.TooltipEnabledValidLeaveForegroundColor, out ThemeColor darkTip));
     Assert.IsTrue(lightTip.R + lightTip.G + lightTip.B < 0.5f, "Light tooltip text should be dark.");
     Assert.IsTrue(darkTip.R + darkTip.G + darkTip.B > 1.5f, "Dark tooltip text should be light.");
   }

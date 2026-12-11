@@ -1,6 +1,7 @@
 using System.Numerics;
 using ImGuiNET;
 using Silk.NET.OpenGL;
+using Teo;
 using TeoCalc.Core;
 
 namespace TeoCalc.Rendering;
@@ -21,7 +22,10 @@ public static class CalcModernSvgAssets
 
   private static string HpMarkPath => TeoCalcPaths.ResourcePath("Engine/Shared/Assets/HpMark.svg");
 
-  private static string TeoMarkPath => TeoCalcPaths.ResourcePath("Engine/Shared/Assets/TeoMark.svg");
+  private static string TeoMarkOriginPath => TeoCalcPaths.ResourcePath("Engine/Shared/Assets/TeoMark.svg");
+
+  private static string TeoMarkPath =>
+    TeoBrandRasterGate.PickExisting(TeoMarkOriginPath, CalcAppTheme.IsDarkChrome);
 
   public static bool IsReady => Cache.IsInitialized && (File.Exists(TeoMarkPath) || File.Exists(HpMarkPath));
 

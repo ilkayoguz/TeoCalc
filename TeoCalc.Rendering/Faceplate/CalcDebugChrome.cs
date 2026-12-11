@@ -12,7 +12,7 @@ public static class CalcDebugChrome
     CalcAppTheme.EnsureInitialized();
     ImGui.PushStyleColor(
       ImGuiCol.Text,
-      CalcAppThemeColors.ToVector4(CalcAppTheme.Current, ThemeTokens.TextSubtitleColor));
+      CalcAppThemeColors.ToVector4(CalcAppTheme.Current, ThemeTokens.FieldEnabledValidLeaveForegroundColor));
     ImGui.TextUnformatted(title);
     ImGui.PopStyleColor();
   }
@@ -22,7 +22,7 @@ public static class CalcDebugChrome
     CalcAppTheme.EnsureInitialized();
     ImGui.PushStyleColor(
       ImGuiCol.Text,
-      CalcAppThemeColors.ToVector4(CalcAppTheme.Current, ThemeTokens.TextSecondaryColor));
+      CalcAppThemeColors.ToVector4(CalcAppTheme.Current, ThemeTokens.FieldDisabledValidLeaveForegroundColor));
     ImGui.TextUnformatted(text);
     ImGui.PopStyleColor();
   }
@@ -40,7 +40,7 @@ public static class CalcDebugChrome
     {
       ImGui.PushStyleColor(
         ImGuiCol.Text,
-        CalcAppThemeColors.ToVector4(palette, ThemeTokens.TextWarningColor));
+        CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledInvalidLeaveForegroundColor));
       ImGui.TextUnformatted("PAUSED");
       ImGui.PopStyleColor();
     }
@@ -48,7 +48,7 @@ public static class CalcDebugChrome
     {
       ImGui.PushStyleColor(
         ImGuiCol.Text,
-        CalcAppThemeColors.ToVector4(palette, ThemeTokens.TextAccentColor));
+        CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidLeaveBackgroundColor));
       ImGui.TextUnformatted("RUN");
       ImGui.PopStyleColor();
     }
@@ -64,14 +64,14 @@ public static class CalcDebugChrome
   public static uint PcRowBackColor()
   {
     CalcAppTheme.EnsureInitialized();
-    Vector4 accent = CalcAppThemeColors.ToVector4(CalcAppTheme.Current, ThemeTokens.PopupRowFocusFillColor);
+    Vector4 accent = CalcAppThemeColors.ToVector4(CalcAppTheme.Current, ThemeTokens.MenuRowEnabledValidLeaveBackgroundColor);
     return ImGui.ColorConvertFloat4ToU32(accent);
   }
 
   public static uint SelectedRowBackColor()
   {
     CalcAppTheme.EnsureInitialized();
-    return CalcAppThemeColors.ToImGui(CalcAppTheme.Current, ThemeTokens.RowSelectedBackColor);
+    return CalcAppThemeColors.ToImGui(CalcAppTheme.Current, ThemeTokens.TabCurrentEnabledValidLeaveBackgroundColor);
   }
 
   private static string ShortHandler(string handlerId)

@@ -66,7 +66,7 @@ public static class StudioDocsPane
     CalcAppTheme.EnsureInitialized();
     ImGui.PushStyleColor(
       ImGuiCol.Text,
-      CalcAppThemeColors.ToVector4(CalcAppTheme.Current, ThemeTokens.TextWarningColor));
+      CalcAppThemeColors.ToVector4(CalcAppTheme.Current, ThemeTokens.FieldEnabledInvalidLeaveForegroundColor));
     foreach (StudioProgramAdvisories.Advisory a in advisories)
     {
       ImGui.Bullet();

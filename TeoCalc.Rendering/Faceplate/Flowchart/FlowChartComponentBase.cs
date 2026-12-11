@@ -65,7 +65,7 @@ public abstract class FlowChartComponentBase : IFlowChartComponent
     }
 
     ThemePalette palette = CalcAppTheme.Current;
-    ThemeColor panel = palette.Get(ThemeTokens.ShellContentPanelBackColor);
+    ThemeColor panel = palette.Get(ThemeTokens.PanelEnabledValidLeaveBackgroundColor);
     float dr = ((darkFill >> 0) & 0xFF) / 255f;
     float dg = ((darkFill >> 8) & 0xFF) / 255f;
     float db = ((darkFill >> 16) & 0xFF) / 255f;

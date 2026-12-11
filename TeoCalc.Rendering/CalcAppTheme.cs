@@ -23,6 +23,9 @@ public static class CalcAppTheme
 
   public static ThemeAppearance Appearance => Service.Appearance;
 
+  public static bool IsDarkChrome =>
+    _service is not null && _service.Appearance == ThemeAppearance.Dark;
+
   public static AppThemePreference Preference => Service.Preference;
 
   public static void Initialize(AppThemePreference? preference = null)
@@ -36,6 +39,7 @@ public static class CalcAppTheme
       pref,
       OperatingSystem.IsWindows() ? WindowsHostThemeResolver.Instance : null,
       OperatingSystem.IsWindows() ? new WindowsHostThemeWatcher() : null);
+    _service.Changed += CalcWindowIcon.RefreshAll;
   }
 
   public static void EnsureInitialized()
@@ -79,49 +83,51 @@ public static class CalcAppTheme
     style.FrameRounding = 4f;
     style.PopupRounding = 6f;
     style.PopupBorderSize = 1f;
-    style.Colors[(int)ImGuiCol.Text] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.TextColor);
-    style.Colors[(int)ImGuiCol.TextDisabled] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.TextDisabledColor);
-    style.Colors[(int)ImGuiCol.WindowBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.WindowBackColor);
-    style.Colors[(int)ImGuiCol.ChildBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.PanelBackColor);
-    style.Colors[(int)ImGuiCol.PopupBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.PopupBackColor);
-    style.Colors[(int)ImGuiCol.Border] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlBorderColor);
-    style.Colors[(int)ImGuiCol.FrameBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlBackColor);
-    style.Colors[(int)ImGuiCol.FrameBgHovered] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlHoverBackColor);
-    style.Colors[(int)ImGuiCol.FrameBgActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlActiveBackColor);
-    style.Colors[(int)ImGuiCol.TitleBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.WindowTitleBarBackColor);
-    style.Colors[(int)ImGuiCol.TitleBgActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.WindowTitleBarBackColor);
-    style.Colors[(int)ImGuiCol.Button] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlBackColor);
-    style.Colors[(int)ImGuiCol.ButtonHovered] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlHoverBackColor);
-    style.Colors[(int)ImGuiCol.ButtonActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlActiveBackColor);
-    style.Colors[(int)ImGuiCol.Header] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlActiveBackColor);
-    style.Colors[(int)ImGuiCol.HeaderHovered] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlHoverBackColor);
-    style.Colors[(int)ImGuiCol.HeaderActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.RowSelectedBackColor);
-    style.Colors[(int)ImGuiCol.Separator] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlBorderColor);
-    style.Colors[(int)ImGuiCol.CheckMark] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.AccentColor);
-    style.Colors[(int)ImGuiCol.SliderGrab] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.SliderGrabBackColor);
-    style.Colors[(int)ImGuiCol.SliderGrabActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.SliderGrabActiveBackColor);
-    style.Colors[(int)ImGuiCol.ScrollbarBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ScrollbarTrackBackColor);
-    style.Colors[(int)ImGuiCol.ScrollbarGrab] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ScrollbarThumbBackColor);
-    style.Colors[(int)ImGuiCol.ScrollbarGrabHovered] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.SliderGrabBackColor);
-    style.Colors[(int)ImGuiCol.ScrollbarGrabActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.SliderGrabActiveBackColor);
-    style.Colors[(int)ImGuiCol.TableHeaderBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlBackColor);
+    style.Colors[(int)ImGuiCol.Text] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveForegroundColor);
+    style.Colors[(int)ImGuiCol.TextDisabled] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldDisabledValidLeaveForegroundColor);
+    style.Colors[(int)ImGuiCol.WindowBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.WindowEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.ChildBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.PanelEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.PopupBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.PopupEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.Border] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBorderColor);
+    style.Colors[(int)ImGuiCol.FrameBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.FrameBgHovered] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.FrameBgActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.TitleBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.TitleEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.TitleBgActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.TitleEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.Button] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.ButtonHovered] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.ButtonActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.Header] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.HeaderHovered] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.HeaderActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.TabCurrentEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.Separator] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBorderColor);
+    style.Colors[(int)ImGuiCol.CheckMark] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.SliderGrab] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.SliderGrabActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidFocusBorderColor);
+    style.Colors[(int)ImGuiCol.ScrollbarBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.WindowEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.ScrollbarGrab] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.PanelTitleEnabledValidLeaveBorderColor);
+    style.Colors[(int)ImGuiCol.ScrollbarGrabHovered] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidLeaveBackgroundColor);
+    style.Colors[(int)ImGuiCol.ScrollbarGrabActive] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidFocusBorderColor);
+    style.Colors[(int)ImGuiCol.TableHeaderBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor);
     style.Colors[(int)ImGuiCol.TableRowBg] = Vector4.Zero;
-    Vector4 rowSel = CalcAppThemeColors.ToVector4(palette, ThemeTokens.RowSelectedBackColor);
+    Vector4 rowSel = CalcAppThemeColors.ToVector4(palette, ThemeTokens.TabCurrentEnabledValidLeaveBackgroundColor);
     style.Colors[(int)ImGuiCol.TableRowBgAlt] = rowSel with { W = 0.35f };
-    style.Colors[(int)ImGuiCol.ModalWindowDimBg] = CalcAppThemeColors.ToVector4(palette, ThemeTokens.ScrimColor);
+    Vector4 dim = CalcAppThemeColors.ToVector4(palette, ThemeTokens.WindowEnabledValidLeaveForegroundColor);
+    dim.W = 56f / 255f;
+    style.Colors[(int)ImGuiCol.ModalWindowDimBg] = dim;
   }
 
-  public static uint TitleBarBack => ImGuiColor(ThemeTokens.WindowTitleBarBackColor);
+  public static uint TitleBarBack => ImGuiColor(ThemeTokens.TitleEnabledValidLeaveBackgroundColor);
 
-  public static uint TitleBarInk => ImGuiColor(ThemeTokens.WindowTitleBarColor);
+  public static uint TitleBarInk => ImGuiColor(ThemeTokens.TitleEnabledValidLeaveForegroundColor);
 
-  public static uint PanelBack => ImGuiColor(ThemeTokens.PanelBackColor);
+  public static uint PanelBack => ImGuiColor(ThemeTokens.PanelEnabledValidLeaveBackgroundColor);
 
-  public static uint PanelBorder => ImGuiColor(ThemeTokens.PanelBorderColor);
+  public static uint PanelBorder => ImGuiColor(ThemeTokens.PanelEnabledValidLeaveBorderColor);
 
-  public static uint WindowBack => ImGuiColor(ThemeTokens.WindowBackColor);
+  public static uint WindowBack => ImGuiColor(ThemeTokens.WindowEnabledValidLeaveBackgroundColor);
 
-  public static uint CloseHoverBack => ImGuiColor(ThemeTokens.CloseButtonHoverBackColor);
+  public static uint CloseHoverBack => ImGuiColor(ThemeTokens.FieldEnabledInvalidLeaveBorderColor);
 
   public static uint TitleButtonHoverFill =>
     Appearance == ThemeAppearance.Light ? 0x22000000u : 0x33FFFFFFu;

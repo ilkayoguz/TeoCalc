@@ -193,6 +193,7 @@ public static class CalcExplorerApp
         ClassicFaceplateSvgAssets.TryInitialize(gl);
         CalcModernSvgAssets.TryInitialize(gl);
         CalculatorLauncherThumbnail.Initialize(gl);
+        CalcWindowIcon.TryApply(_launcher);
       }
       catch (Exception exception)
       {

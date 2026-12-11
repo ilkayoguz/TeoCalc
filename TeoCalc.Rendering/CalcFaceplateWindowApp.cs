@@ -321,6 +321,7 @@ public sealed class CalcFaceplateHost : IDisposable
         _controller = new ImGuiController(_gl, _window, _input, onConfigureIO: CalcFaceplateFonts.Configure);
         CalcImGuiTouchInput.Attach(_window.Handle);
         CalcFramelessShell.ApplyRoundedCorners(_window.Handle);
+        CalcWindowIcon.TryApply(_window);
         // Shared GL context: launcher already owns SVG textures — do not rebind/dispose them here.
         _loaded = true;
       }

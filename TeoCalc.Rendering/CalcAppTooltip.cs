@@ -25,9 +25,9 @@ internal static class CalcAppTooltip
 
     CalcAppTheme.EnsureInitialized();
     ThemePalette palette = CalcAppTheme.Current;
-    ImGui.PushStyleColor(ImGuiCol.PopupBg, CalcAppThemeColors.ToVector4(palette, ThemeTokens.TooltipBackColor));
-    ImGui.PushStyleColor(ImGuiCol.Border, CalcAppThemeColors.ToVector4(palette, ThemeTokens.TooltipBorderColor));
-    ImGui.PushStyleColor(ImGuiCol.Text, CalcAppThemeColors.ToVector4(palette, ThemeTokens.TooltipTextColor));
+    ImGui.PushStyleColor(ImGuiCol.PopupBg, CalcAppThemeColors.ToVector4(palette, ThemeTokens.TooltipEnabledValidLeaveBackgroundColor));
+    ImGui.PushStyleColor(ImGuiCol.Border, CalcAppThemeColors.ToVector4(palette, ThemeTokens.TooltipEnabledValidLeaveBorderColor));
+    ImGui.PushStyleColor(ImGuiCol.Text, CalcAppThemeColors.ToVector4(palette, ThemeTokens.TooltipEnabledValidLeaveForegroundColor));
     ImGui.PushStyleVar(ImGuiStyleVar.PopupRounding, 4f);
     ImGui.PushStyleVar(ImGuiStyleVar.PopupBorderSize, 1f);
     ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(8f, 6f));

@@ -16,10 +16,10 @@ internal static class CalcStudioChromeStyle
     ThemePalette palette = CalcAppTheme.Current;
     ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f);
     ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f);
-    ImGui.PushStyleColor(ImGuiCol.Button, CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlBackColor));
-    ImGui.PushStyleColor(ImGuiCol.ButtonHovered, CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlHoverBackColor));
-    ImGui.PushStyleColor(ImGuiCol.ButtonActive, CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlActiveBackColor));
-    ImGui.PushStyleColor(ImGuiCol.Border, CalcAppThemeColors.ToVector4(palette, ThemeTokens.ControlBorderColor));
+    ImGui.PushStyleColor(ImGuiCol.Button, CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor));
+    ImGui.PushStyleColor(ImGuiCol.ButtonHovered, CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor));
+    ImGui.PushStyleColor(ImGuiCol.ButtonActive, CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBackgroundColor));
+    ImGui.PushStyleColor(ImGuiCol.Border, CalcAppThemeColors.ToVector4(palette, ThemeTokens.FieldEnabledValidLeaveBorderColor));
   }
 
   public static void PopToolbar()
@@ -32,10 +32,10 @@ internal static class CalcStudioChromeStyle
   {
     CalcAppTheme.EnsureInitialized();
     ThemePalette palette = CalcAppTheme.Current;
-    ImGui.PushStyleColor(ImGuiCol.Button, CalcAppThemeColors.ToVector4(palette, ThemeTokens.PrimaryButtonBackColor));
-    ImGui.PushStyleColor(ImGuiCol.ButtonHovered, CalcAppThemeColors.ToVector4(palette, ThemeTokens.PrimaryButtonHoverBackColor));
-    ImGui.PushStyleColor(ImGuiCol.ButtonActive, CalcAppThemeColors.ToVector4(palette, ThemeTokens.PrimaryButtonActiveBackColor));
-    ImGui.PushStyleColor(ImGuiCol.Text, CalcAppThemeColors.ToVector4(palette, ThemeTokens.DialogIconInkColor));
+    ImGui.PushStyleColor(ImGuiCol.Button, CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidLeaveBackgroundColor));
+    ImGui.PushStyleColor(ImGuiCol.ButtonHovered, CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidHoverBorderColor));
+    ImGui.PushStyleColor(ImGuiCol.ButtonActive, CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidFocusBorderColor));
+    ImGui.PushStyleColor(ImGuiCol.Text, CalcAppThemeColors.ToVector4(palette, ThemeTokens.ButtonEnabledValidLeaveForegroundColor));
   }
 
   public static void PopPrimary() => ImGui.PopStyleColor(PrimaryColorCount);
