@@ -20,9 +20,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="..\..\Teo\packaging\HostAssemblyProbing.cs"
+    <Compile Include="..\..\Teo\_Packages\HostAssemblyProbing.cs"
              Link="Infrastructure\HostAssemblyProbing.cs"
-             Condition="Exists('..\..\Teo\packaging\HostAssemblyProbing.cs')" />
+             Condition="Exists('..\..\Teo\_Packages\HostAssemblyProbing.cs')" />
   </ItemGroup>
 
   <!-- Ship Assets/ next to the host (publish + local run). -->
@@ -30,7 +30,7 @@
     <ItemGroup>
       <_TeoCalcResource Include="..\Assets\**\*" Exclude="..\Assets\**\*.md" />
     </ItemGroup>
-    <RemoveDir Directories="$(OutDir)Assets" Condition="Exists('$(OutDir)Resource')" />
+    <RemoveDir Directories="$(OutDir)Assets" Condition="Exists('$(OutDir)Assets')" />
     <Copy SourceFiles="@(_TeoCalcResource)"
           DestinationFiles="@(_TeoCalcResource->'$(OutDir)Assets\%(RecursiveDir)%(Filename)%(Extension)')"
           Condition="'@(_TeoCalcResource)' != ''"
@@ -45,7 +45,7 @@
     <ItemGroup>
       <_TeoCalcResourcePub Include="..\Assets\**\*" Exclude="..\Assets\**\*.md" />
     </ItemGroup>
-    <RemoveDir Directories="$(_PubOut)Assets" Condition="Exists('$(_PubOut)Resource')" />
+    <RemoveDir Directories="$(_PubOut)Assets" Condition="Exists('$(_PubOut)Assets')" />
     <Copy SourceFiles="@(_TeoCalcResourcePub)"
           DestinationFiles="@(_TeoCalcResourcePub->'$(_PubOut)Assets\%(RecursiveDir)%(Filename)%(Extension)')"
           Condition="'@(_TeoCalcResourcePub)' != ''"
@@ -107,9 +107,9 @@
     <SiDEStopForce>true</SiDEStopForce>
     <SiDEStopTimeoutSeconds>3</SiDEStopTimeoutSeconds>
   </PropertyGroup>
-  <Import Project="..\..\Teo\packaging\RegisterSiDESetup.targets"
-          Condition="Exists('..\..\Teo\packaging\RegisterSiDESetup.targets')" />
-  <Import Project="..\..\Teo\packaging\TeoHost.OutputLayout.targets"
-          Condition="Exists('..\..\Teo\packaging\TeoHost.OutputLayout.targets')" />
+  <Import Project="..\..\Teo\_Packages\RegisterSiDESetup.targets"
+          Condition="Exists('..\..\Teo\_Packages\RegisterSiDESetup.targets')" />
+  <Import Project="..\..\Teo\_Packages\TeoHost.OutputLayout.targets"
+          Condition="Exists('..\..\Teo\_Packages\TeoHost.OutputLayout.targets')" />
 
 </Project>
