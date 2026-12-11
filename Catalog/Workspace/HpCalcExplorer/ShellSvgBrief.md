@@ -79,7 +79,7 @@ runtime: display, switch, keypad, footer text — faceplate deliği içinde
 
 **Hedef asset yolu (öneri):**
 
-`TeoCalc/Resource/Engine/HP-65/Assets/shell-classic.svg`
+`TeoCalc/Assets/Engine/HP-65/Assets/shell-classic.svg`
 
 Geçiş: SVG hazır olunca code agent `Hp65FaceplateArt` veya benzeri loader'ı PNG → SVG'ye taşır. Mask koordinatları aynı kalır.
 
@@ -310,7 +310,7 @@ Desktop `05_A/B/C.svg`: potrace denemeleri; ignore.
 
 ## 9. Code agent sonraki adımlar (SVG hazır olunca)
 
-1. `shell-classic.svg` → `Resource/Engine/HP-65/Assets/`
+1. `shell-classic.svg` → `Assets/Engine/HP-65/Assets/`
 2. `Hp65FaceplateArt` PNG yerine SVG rasterize (Skia `SKSvg`) veya vektör overlay
 3. Mask sabitleri doğrula / gerekirse SVG iç boşluğu ile hizala
 4. `shell-compact.svg` + `CalcChassisGeometry` ikinci profil (HP-25 KML)

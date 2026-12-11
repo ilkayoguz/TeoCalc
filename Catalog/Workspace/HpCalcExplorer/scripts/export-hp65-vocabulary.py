@@ -12,7 +12,7 @@ SOURCE_CS = (
     REPO
     / "Catalog/Workspace/HpCalcExplorer/Reference/Decompiled/Panamatik/HP-65/HPCLASSIC/HPClassic.cs"
 )
-OUT = REPO / "Resource/Engine/HP-65/Program/program.vocabulary.json"
+OUT = REPO / "Assets/Engine/HP-65/Program/program.vocabulary.json"
 
 
 def parse_string_array(name: str, text: str) -> list[str]:

@@ -38,4 +38,4 @@ dotnet run --project TeoCalc
 
 ## Architecture
 
-See solution projects above; engine resources under `Resource/Engine/T-*`.
+See solution projects above; engine resources under `Assets/Engine/T-*`.

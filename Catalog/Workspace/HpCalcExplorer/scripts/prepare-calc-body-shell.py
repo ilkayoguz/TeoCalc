@@ -9,8 +9,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[4]
 DRAFT = ROOT / "Catalog/Documents/calc-body-layout-draft.png"
-OUT_PNG = ROOT / "Resource/Engine/Shared/Assets/calc-body-shell.png"
-OUT_JSON = ROOT / "Resource/Engine/Shared/Assets/calc-body-shell-layout.json"
+OUT_PNG = ROOT / "Assets/Engine/Shared/Assets/calc-body-shell.png"
+OUT_JSON = ROOT / "Assets/Engine/Shared/Assets/calc-body-shell-layout.json"
 
 KEY_COLS = 5
 KEY_ROWS = 7

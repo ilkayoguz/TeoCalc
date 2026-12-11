@@ -12,7 +12,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
 DECOMPILED = REPO / "Catalog/Workspace/HpCalcExplorer/Reference/Decompiled/Panamatik"
-HANDLER_CATALOG = REPO / "Resource/Engine/Classic/microcode.handlers.json"
+HANDLER_CATALOG = REPO / "Assets/Engine/Classic/microcode.handlers.json"
 
 CLASSIC_MODELS = ("HP-35", "HP-45", "HP-55", "HP-65", "HP-70", "HP-80")
 
@@ -169,7 +169,7 @@ def export_microcode(model: str, source_cs: Path, out_dir: Path) -> None:
 
 def export_model(model: str) -> None:
     source_cs = find_hpclassic_cs(model)
-    out_dir = REPO / "Resource/Engine" / model / "Firmware"
+    out_dir = REPO / "Assets/Engine" / model / "Firmware"
     export_microcode(model, source_cs, out_dir)
 
 

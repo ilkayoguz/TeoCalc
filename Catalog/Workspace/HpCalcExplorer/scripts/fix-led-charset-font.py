@@ -45,7 +45,7 @@ def main() -> int:
     if len(sys.argv) > 1:
         destination = Path(sys.argv[1])
     else:
-        destination = repo / "Resource/Font/LEDcharset_class.TTF"
+        destination = repo / "Assets/Font/LEDcharset_class.TTF"
 
     fix_font(source, destination)
     print(f"Wrote {destination}")

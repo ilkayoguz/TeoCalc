@@ -77,7 +77,7 @@ def load_mnemonics(text: str, model: str) -> list[str]:
         if len(values) == expected:
             return values
 
-    template = REPO / "Resource/Engine/HP-65/Program/program.vocabulary.json"
+    template = REPO / "Assets/Engine/HP-65/Program/program.vocabulary.json"
     if not template.is_file():
         raise SystemExit(f"No mnemonics in {model} and missing template {template}")
     data = json.loads(template.read_text(encoding="utf-8"))
@@ -115,7 +115,7 @@ def export_vocabulary(model: str) -> None:
             }
         )
 
-    out_dir = REPO / "Resource/Engine" / model / "Program"
+    out_dir = REPO / "Assets/Engine" / model / "Program"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "program.vocabulary.json"
     doc = {

@@ -41,7 +41,7 @@ def parse_opcodeint(path: Path) -> list[int]:
 def export_firmware(model: str, family: str) -> None:
     words = parse_opcodeint(find_opcode_source(model))
     slug = model.lower().replace("-", "")
-    out_dir = REPO / "Resource/Engine" / model / "Firmware"
+    out_dir = REPO / "Assets/Engine" / model / "Firmware"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     bin_path = out_dir / f"{slug}.microcode.bin"
@@ -95,7 +95,7 @@ def export_firmware(model: str, family: str) -> None:
 
 def write_model_json(model: str, family: str, rom_words: int, program_ram_base: int = 0) -> None:
     slug = model.lower().replace("-", "")
-    model_dir = REPO / "Resource/Engine" / model
+    model_dir = REPO / "Assets/Engine" / model
     model_dir.mkdir(parents=True, exist_ok=True)
     doc = {
         "Format": "TeoCalc.Model",

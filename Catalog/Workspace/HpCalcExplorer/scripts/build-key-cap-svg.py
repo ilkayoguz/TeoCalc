@@ -7,7 +7,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-ASSETS = Path(__file__).resolve().parents[4] / "Resource/Engine/HP-65/Assets"
+ASSETS = Path(__file__).resolve().parents[4] / "Assets/Engine/HP-65/Assets"
 KEYS = ASSETS / "Keys"
 OUT = KEYS / "KeyCap.svg"
 

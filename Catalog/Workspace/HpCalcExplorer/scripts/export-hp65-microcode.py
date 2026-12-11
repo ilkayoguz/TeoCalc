@@ -13,8 +13,8 @@ SOURCE_CS = (
     REPO
     / "Catalog/Workspace/HpCalcExplorer/Reference/Decompiled/Panamatik/HP-65/HPCLASSIC/HPClassic.cs"
 )
-OUT_DIR = REPO / "Resource/Engine/HP-65/Firmware"
-HANDLER_CATALOG = REPO / "Resource/Engine/Classic/microcode.handlers.json"
+OUT_DIR = REPO / "Assets/Engine/HP-65/Firmware"
+HANDLER_CATALOG = REPO / "Assets/Engine/Classic/microcode.handlers.json"
 
 
 def parse_opcodeint(path: Path) -> list[int]:

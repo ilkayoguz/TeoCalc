@@ -1,13 +1,13 @@
 namespace TeoCalc.Core;
 
 /// <summary>
-/// Resolves shipped <c>Resource/</c> next to the app (publish) or under the checkout (dev).
+/// Resolves shipped <c>Assets/</c> next to the app (publish) or under the checkout (dev).
 /// </summary>
 public static class TeoCalcPaths
 {
   private static readonly Lazy<string> ResourceRootLazy = new(ResolveResourceRoot);
 
-  /// <summary>Runtime asset root: <c>{app}/Resource</c> or checkout <c>Resource/</c>.</summary>
+  /// <summary>Runtime asset root: <c>{app}/Resource</c> or checkout <c>Assets/</c>.</summary>
   public static string ResourceRoot => ResourceRootLazy.Value;
 
   /// <summary>Checkout root when <c>TeoCalc.slnx</c> is found; otherwise <see langword="null"/>.</summary>
@@ -27,27 +27,27 @@ public static class TeoCalcPaths
   public static string FindRepositoryRoot() =>
     TryFindRepositoryRoot()
     ?? throw new DirectoryNotFoundException(
-      "TeoCalc repository root not found (TeoCalc.slnx). For published hosts, Resource/ must sit next to the exe.");
+      "TeoCalc repository root not found (TeoCalc.slnx). For published hosts, Assets/ must sit next to the exe.");
 
   public static string ResourcePath(string relativePath) =>
     Path.Combine(ResourceRoot, relativePath);
 
   private static string ResolveResourceRoot()
   {
-    string bundled = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "Resource"));
+    string bundled = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "Assets"));
     if (IsValidResourceRoot(bundled))
       return bundled;
 
     string? repo = TryFindRepositoryRoot();
     if (repo is not null)
     {
-      string source = Path.Combine(repo, "Resource");
+      string source = Path.Combine(repo, "Assets");
       if (IsValidResourceRoot(source))
         return source;
     }
 
     throw new DirectoryNotFoundException(
-      $"TeoCalc Resource/ not found. Expected '{bundled}' (publish) or checkout Resource/ next to TeoCalc.slnx.");
+      $"TeoCalc Assets/ not found. Expected '{bundled}' (publish) or checkout Assets/ next to TeoCalc.slnx.");
   }
 
   private static bool IsValidResourceRoot(string path) =>

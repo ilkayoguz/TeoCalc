@@ -17,20 +17,20 @@
     "Classic": {
       "DisplayName": "Classic",
       "Models": ["HP-35", "HP-45", "HP-55", "HP-65", "HP-70", "HP-80", "HP-67BE"],
-      "FamilyConfig": "Resource/Engine/Classic/Family.json",
-      "HandlerCatalog": "Resource/Engine/Classic/microcode.handlers.json"
+      "FamilyConfig": "Assets/Engine/Classic/Family.json",
+      "HandlerCatalog": "Assets/Engine/Classic/microcode.handlers.json"
     },
     "Woodstock": {
       "DisplayName": "Woodstock",
       "Models": ["HP-21", "HP-22", "HP-25", "HP-27", "HP-29C"],
-      "FamilyConfig": "Resource/Engine/Woodstock/Family.json",
-      "HandlerCatalog": "Resource/Engine/Woodstock/microcode.handlers.study.json"
+      "FamilyConfig": "Assets/Engine/Woodstock/Family.json",
+      "HandlerCatalog": "Assets/Engine/Woodstock/microcode.handlers.study.json"
     },
     "Spice": {
       "DisplayName": "Spice",
       "Models": ["HP-31E", "HP-32E", "HP-33E", "HP-34C", "HP-37E", "HP-38E"],
-      "FamilyConfig": "Resource/Engine/Spice/Family.json",
-      "HandlerCatalog": "Resource/Engine/Spice/microcode.handlers.study.json"
+      "FamilyConfig": "Assets/Engine/Spice/Family.json",
+      "HandlerCatalog": "Assets/Engine/Spice/microcode.handlers.study.json"
     }
   },
   "DefaultPriorityModel": "HP-65"
