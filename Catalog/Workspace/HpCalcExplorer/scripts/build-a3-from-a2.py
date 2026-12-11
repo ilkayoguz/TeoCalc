@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 SCRIPTS = Path(__file__).resolve().parent
-ASSETS = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
+ASSETS = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
 A0 = ASSETS / "A0.png"
 A2 = ASSETS / "A2.png"
 OUT = ASSETS / "A3.png"

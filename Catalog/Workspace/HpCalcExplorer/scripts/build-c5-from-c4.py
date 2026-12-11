@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ASSETS = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
+ASSETS = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
 SCRIPTS = Path(__file__).resolve().parent
 C4 = ASSETS / "C4.png"
 B01 = ASSETS / "B01.png"

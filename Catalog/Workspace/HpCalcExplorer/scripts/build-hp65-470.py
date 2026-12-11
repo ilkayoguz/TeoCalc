@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 REF_W, REF_H = 470, 870
 PHOTO = Path(r"C:\Users\ilkay\Desktop\HP-65\hp65.jpg")
-ASSETS = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
+ASSETS = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
 KEY_W, KEY_H = 47, 57
 KEY_GAP_H, KEY_GAP_V = 10, 8
 KEY_H_SMALL = 40

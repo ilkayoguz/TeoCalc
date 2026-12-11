@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 
 from hp65_key_slots import KeySlotKind, key_slots_from_a0, load_a0
 
-ASSETS = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
+ASSETS = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
 SRC = ASSETS / "002.png"
 MASK = ASSETS / "A0.png"
 OUT = ASSETS / "003.png"

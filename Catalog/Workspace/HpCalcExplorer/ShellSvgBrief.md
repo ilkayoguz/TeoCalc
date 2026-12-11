@@ -6,7 +6,7 @@ Konsolide notlar (code agent + kullanıcı görüşmesi). **Bu dosya SVG/gövde 
 
 ## 1. Proje ve hedef
 
-- **Proje:** TeoCalc (`D:\$Board\Works\Side.Codes\TeoCalc`)
+- **Proje:** TeoCalc (`D:\_Board\Works\SiDE.Codes\TeoCalc`)
 - **Amaç:** Vintage HP hesap makineleri için hafif, parametrik gövde grafikleri
 - **Öncelik model:** HP-65
 - **Yaklaşım:** **B — sıfırdan parametrik çizim** (PNG/SVG trace dosyalarını sadeleştirmek değil)

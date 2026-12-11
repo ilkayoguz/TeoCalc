@@ -6,7 +6,7 @@ from pathlib import Path
 
 from svgpathtools import parse_path
 
-ASSETS = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
+ASSETS = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
 OUT = ASSETS / "hp-logo.svg"
 E1_OUT = ASSETS / "E1.svg"
 E2_OUT = ASSETS / "E2.svg"

@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 TEMPLATE = Path(r"C:\Users\ilkay\Desktop\HP-65\hp65.png")
-ASSETS = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
+ASSETS = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
 DEFAULT_OUT = ASSETS / "002.png"
 
 

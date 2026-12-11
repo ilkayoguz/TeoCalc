@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-ASSETS = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
+ASSETS = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
 A4 = ASSETS / "A4.png"
 OUT = ASSETS / "A5.png"
 

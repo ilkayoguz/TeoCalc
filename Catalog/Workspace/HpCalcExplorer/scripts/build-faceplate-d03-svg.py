@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ASSETS = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
+ASSETS = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets")
 D03 = ASSETS / "D03.png"
 OUT_SVG = ASSETS / "faceplate-d03.svg"
 OUT_LAYOUT = ASSETS / "faceplate-d03-layout.json"

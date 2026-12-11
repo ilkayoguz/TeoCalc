@@ -138,7 +138,7 @@ public sealed class KeyPressDisplayProbeTests
     TraceTicks("release7", ticks: 30);
     trace.Add($"summary,pc,{cpu.State.ProgramCounter:X4},key,{cpu.State.KeyBuffer:X2},input,{cpu.State.KeyInputState},krom,{keysToRom},btad,{bufferToRom}");
 
-    string outputPath = @"D:\$Board\Works\Side.Codes\TeoCalc\Catalog\Workspace\HpCalcExplorer\Reference\Decompiled\Panamatik\HP-65\teocalc-key7-trace.csv";
+    string outputPath = @"D:\_Board\Works\SiDE.Codes\TeoCalc\Catalog\Workspace\HpCalcExplorer\Reference\Decompiled\Panamatik\HP-65\teocalc-key7-trace.csv";
     File.WriteAllLines(outputPath, trace);
     Console.WriteLine(outputPath);
     Console.WriteLine(trace[^1]);

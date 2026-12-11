@@ -18,7 +18,7 @@ ENTER_W = 118
 NARROW_W = 36
 WIDE_W = 54
 
-A0_PATH = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets\A0.png")
+A0_PATH = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets\A0.png")
 
 
 class KeyKind(Enum):

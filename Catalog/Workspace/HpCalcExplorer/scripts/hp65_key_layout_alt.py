@@ -18,7 +18,7 @@ from hp65_key_layout_v2 import (
     row_anchors_from_a0,
 )
 
-A0_PATH = Path(r"D:\$Board\Works\Side.Codes\TeoCalc\Assets\Engine\HP-65\Assets\A0.png")
+A0_PATH = Path(r"D:\_Board\Works\SiDE.Codes\TeoCalc\Assets\Engine\HP-65\Assets\A0.png")
 
 # Right block: digit columns + operator column (phone-style, ops on far right).
 NUM_W = 48
