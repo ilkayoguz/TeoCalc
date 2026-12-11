@@ -1,6 +1,6 @@
 # TeoCalc UI — MVP Architecture
 
-Parallel to TeoCave. See [TeoCave UI-MVP-Architecture.md](../../TeoCave/TeoGame/UI-MVP-Architecture.md) for the full pattern.
+Parallel to TeoCave. See [TeoCave UI-MVP-Architecture.md](../../../../TeoCave/SolutionItems/Documentation/Projects/TeoGame.UI-MVP-Architecture.md) for the full pattern.
 
 ## Paradigm
 

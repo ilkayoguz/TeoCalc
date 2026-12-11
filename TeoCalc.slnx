@@ -5,8 +5,15 @@
     <File Path="Directory.Build.props" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/Solution Items/Documentation/Projects/">
+    <File Path="SolutionItems/Documentation/Projects/Assets.Config.md" />
+    <File Path="SolutionItems/Documentation/Projects/Assets.Engine.Classic.MuseumCrossRef.md" />
+    <File Path="SolutionItems/Documentation/Projects/Assets.Engine.T-65.Firmware.md" />
+    <File Path="SolutionItems/Documentation/Projects/Catalog.Workspace.HpCalcExplorer.ShellSvgBrief.md" />
+    <File Path="SolutionItems/Documentation/Projects/Catalog.Workspace.HpCalcExplorer.md" />
+    <File Path="SolutionItems/Documentation/Projects/TeoCalc.Game.UI-MVP-Architecture.md" />
+  </Folder>
   <Folder Name="/Solution Items/Catalog/Workspace/HpCalcExplorer/">
-    <File Path="Catalog/Workspace/HpCalcExplorer/Readme.md" />
     <File Path="Catalog/Workspace/HpCalcExplorer/scripts/decompile-all.ps1" />
     <File Path="Catalog/Workspace/HpCalcExplorer/scripts/upgrade-panamatik-projects.ps1" />
   </Folder>
