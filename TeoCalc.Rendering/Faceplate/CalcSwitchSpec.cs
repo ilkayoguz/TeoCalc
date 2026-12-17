@@ -88,14 +88,3 @@ public readonly record struct CalcSwitchSpec(
   public static CalcSwitchSpec ManNormTrace(int initialIndex = 0) =>
     new("MAN", "NORM", InitialIndex: initialIndex, BottomLabel: "TRACE");
 }
-
-public enum SwitchLabelSlot
-{
-  None,
-  Left,
-  Right,
-  Top,
-  Bottom,
-  Knob,
-  Track,
-}

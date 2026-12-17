@@ -90,23 +90,3 @@ public static class ClassicProgramListing
     return -1;
   }
 }
-
-public enum ClassicProgramListingStyle
-{
-  Mnemonic,
-  Machine,
-}
-
-/// <summary>One user-program step: address, internal machine byte, and resolved mnemonic.</summary>
-public readonly record struct ClassicProgramLine(int Index, byte Code, string Mnemonic)
-{
-  public string Body(ClassicProgramListingStyle style) =>
-    style == ClassicProgramListingStyle.Machine
-      ? Code.ToString(CultureInfo.InvariantCulture)
-      : (string.IsNullOrEmpty(Mnemonic) ? $"#{Code}" : Mnemonic);
-
-  public string Format(ClassicProgramListingStyle style) =>
-    $"{Index,3}  {Body(style)}";
-
-  public override string ToString() => Format(ClassicProgramListingStyle.Mnemonic);
-}

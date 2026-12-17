@@ -3,13 +3,6 @@ using System.Text;
 
 namespace TeoCalc.Rendering;
 
-/// <summary>Card export target for native save dialogs.</summary>
-public enum CardExportFormat
-{
-  CuveSoftXml,
-  TeoJson,
-}
-
 /// <summary>Windows native open/save dialogs for card files.</summary>
 public static class CalcNativeFileDialog
 {

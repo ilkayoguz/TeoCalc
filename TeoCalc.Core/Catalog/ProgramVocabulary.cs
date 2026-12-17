@@ -37,30 +37,3 @@ public sealed class ProgramVocabulary
     PropertyNameCaseInsensitive = true,
   };
 }
-
-public sealed class ProgramStepEntry
-{
-  [JsonPropertyName("Code")]
-  public int Code { get; init; }
-
-  [JsonPropertyName("Mnemonic")]
-  public string Mnemonic { get; init; } = "";
-
-  [JsonPropertyName("StepId")]
-  public string StepId { get; init; } = "";
-
-  [JsonPropertyName("Title")]
-  public string Title { get; init; } = "";
-}
-
-public sealed class ProgramKeyEntry
-{
-  [JsonPropertyName("Index")]
-  public int Index { get; init; }
-
-  [JsonPropertyName("Char")]
-  public string Char { get; init; } = "";
-
-  [JsonPropertyName("KeyCode")]
-  public int KeyCode { get; init; }
-}

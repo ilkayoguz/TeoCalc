@@ -5,15 +5,6 @@ using Session = TeoCalc.Rendering.CalcExplorerSession;
 
 namespace TeoCalc.Rendering.Faceplate;
 
-public enum CalcCapabilitySidePanelMode
-{
-  None,
-  Card,
-  Printer,
-  Debug,
-  Studio,
-}
-
 /// <summary>Left side strip for card / printer / debug / studio tools inside the calc window chrome.</summary>
 public static class CalcCapabilitySidePanelComponent
 {

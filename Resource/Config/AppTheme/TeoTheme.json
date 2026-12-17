@@ -1,0 +1,752 @@
+{
+  "Format": "TeoTheme.Pack",
+  "SchemaVersion": 2,
+  "Id": "TeoTheme",
+  "Title": "Teo Theme",
+  "Palettes": {
+    "Light": {
+      "WindowEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "WindowEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "WindowEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "TitleEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "TitleEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "TitleEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "PanelEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "PanelEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "PanelEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "PanelTitleEnabledValidLeaveBackgroundColor": [
+        224,
+        224,
+        224
+      ],
+      "PanelTitleEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "PanelTitleEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "DialogEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "DialogEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "DialogEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "PopupEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "PopupEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "PopupEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "TooltipEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "TooltipEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "TooltipEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "MenuEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "MenuEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "MenuEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "FieldEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "FieldEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "FieldEnabledValidLeaveBorderColor": [
+        128,
+        128,
+        128
+      ],
+      "FieldEnabledValidHoverBorderColor": [
+        96,
+        64,
+        192
+      ],
+      "FieldEnabledValidFocusBorderColor": [
+        96,
+        64,
+        192
+      ],
+      "FieldEnabledInvalidLeaveForegroundColor": [
+        192,
+        64,
+        64
+      ],
+      "FieldEnabledInvalidLeaveBorderColor": [
+        192,
+        64,
+        64
+      ],
+      "FieldEnabledInvalidFocusBorderColor": [
+        192,
+        64,
+        64
+      ],
+      "FieldDisabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "FieldDisabledValidLeaveForegroundColor": [
+        160,
+        160,
+        160
+      ],
+      "FieldDisabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "FieldReadOnlyValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "FieldReadOnlyValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "FieldReadOnlyValidLeaveBorderColor": [
+        128,
+        128,
+        128
+      ],
+      "ButtonEnabledValidLeaveBackgroundColor": [
+        96,
+        64,
+        192
+      ],
+      "ButtonEnabledValidLeaveForegroundColor": [
+        255,
+        255,
+        255
+      ],
+      "ButtonEnabledValidLeaveBorderColor": [
+        96,
+        64,
+        192
+      ],
+      "ButtonEnabledValidHoverBorderColor": [
+        57,
+        37,
+        120
+      ],
+      "ButtonEnabledValidFocusBorderColor": [
+        96,
+        64,
+        192
+      ],
+      "ButtonDisabledValidLeaveBackgroundColor": [
+        192,
+        189,
+        237
+      ],
+      "ButtonDisabledValidLeaveForegroundColor": [
+        128,
+        128,
+        128
+      ],
+      "ButtonDisabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "TabListEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "TabEnabledValidLeaveBackgroundColor": [
+        192,
+        192,
+        192
+      ],
+      "TabEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "TabEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "TabEnabledValidHoverBorderColor": [
+        96,
+        64,
+        192
+      ],
+      "TabCurrentEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "TabCurrentEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "TabCurrentEnabledValidLeaveBorderColor": [
+        96,
+        64,
+        192
+      ],
+      "AccordionEnabledValidLeaveBackgroundColor": [
+        176,
+        176,
+        176
+      ],
+      "AccordionEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "AccordionEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "AccordionBodyEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "AccordionItemEnabledValidLeaveBackgroundColor": [
+        192,
+        192,
+        192
+      ],
+      "AccordionItemEnabledValidLeaveBorderColor": [
+        192,
+        192,
+        192
+      ],
+      "AccordionItemCurrentEnabledValidLeaveBackgroundColor": [
+        208,
+        208,
+        208
+      ],
+      "MenuRowEnabledValidLeaveBackgroundColor": [
+        255,
+        255,
+        255
+      ],
+      "MenuRowEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "MenuRowEnabledValidLeaveBorderColor": [
+        128,
+        128,
+        128
+      ],
+      "MenuRowEnabledValidHoverBorderColor": [
+        96,
+        64,
+        192
+      ],
+      "MenuRowEnabledValidFocusBorderColor": [
+        96,
+        64,
+        192
+      ],
+      "DefaultSelectionBackColor": [
+        64,
+        192,
+        192
+      ],
+      "DefaultSelectionForeColor": [
+        0,
+        0,
+        0
+      ],
+      "CalendarHolidayCivilColor": [
+        192,
+        96,
+        64
+      ],
+      "CalendarHolidayCivilSoftColor": [
+        214,
+        143,
+        120
+      ],
+      "CalendarHolidayReligiousColor": [
+        192,
+        64,
+        192
+      ],
+      "CalendarHolidayReligiousSoftColor": [
+        214,
+        126,
+        212
+      ],
+      "CalendarHolidayMemorialColor": [
+        64,
+        96,
+        192
+      ],
+      "CalendarHolidayMemorialSoftColor": [
+        116,
+        143,
+        213
+      ]
+    },
+    "Dark": {
+      "WindowEnabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "WindowEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "WindowEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "TitleEnabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "TitleEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "TitleEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "PanelEnabledValidLeaveBackgroundColor": [
+        64,
+        64,
+        64
+      ],
+      "PanelEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "PanelEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "PanelTitleEnabledValidLeaveBackgroundColor": [
+        64,
+        64,
+        64
+      ],
+      "PanelTitleEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "PanelTitleEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "DialogEnabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "DialogEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "DialogEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "PopupEnabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "PopupEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "PopupEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "TooltipEnabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "TooltipEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "TooltipEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "MenuEnabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "MenuEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "MenuEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "FieldEnabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "FieldEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "FieldEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "FieldEnabledValidHoverBorderColor": [
+        136,
+        123,
+        214
+      ],
+      "FieldEnabledValidFocusBorderColor": [
+        136,
+        123,
+        214
+      ],
+      "FieldEnabledInvalidLeaveForegroundColor": [
+        192,
+        64,
+        64
+      ],
+      "FieldEnabledInvalidLeaveBorderColor": [
+        192,
+        64,
+        64
+      ],
+      "FieldEnabledInvalidFocusBorderColor": [
+        192,
+        64,
+        64
+      ],
+      "FieldDisabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "FieldDisabledValidLeaveForegroundColor": [
+        128,
+        128,
+        128
+      ],
+      "FieldDisabledValidLeaveBorderColor": [
+        128,
+        128,
+        128
+      ],
+      "FieldReadOnlyValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "FieldReadOnlyValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "FieldReadOnlyValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "ButtonEnabledValidLeaveBackgroundColor": [
+        136,
+        123,
+        214
+      ],
+      "ButtonEnabledValidLeaveForegroundColor": [
+        32,
+        32,
+        32
+      ],
+      "ButtonEnabledValidLeaveBorderColor": [
+        136,
+        123,
+        214
+      ],
+      "ButtonEnabledValidHoverBorderColor": [
+        168,
+        162,
+        228
+      ],
+      "ButtonEnabledValidFocusBorderColor": [
+        136,
+        123,
+        214
+      ],
+      "ButtonDisabledValidLeaveBackgroundColor": [
+        64,
+        64,
+        64
+      ],
+      "ButtonDisabledValidLeaveForegroundColor": [
+        128,
+        128,
+        128
+      ],
+      "ButtonDisabledValidLeaveBorderColor": [
+        128,
+        128,
+        128
+      ],
+      "TabListEnabledValidLeaveBackgroundColor": [
+        64,
+        64,
+        64
+      ],
+      "TabEnabledValidLeaveBackgroundColor": [
+        48,
+        48,
+        48
+      ],
+      "TabEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "TabEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "TabEnabledValidHoverBorderColor": [
+        136,
+        123,
+        214
+      ],
+      "TabCurrentEnabledValidLeaveBackgroundColor": [
+        64,
+        64,
+        64
+      ],
+      "TabCurrentEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "TabCurrentEnabledValidLeaveBorderColor": [
+        136,
+        123,
+        214
+      ],
+      "AccordionEnabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "AccordionEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "AccordionEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "AccordionBodyEnabledValidLeaveBackgroundColor": [
+        64,
+        64,
+        64
+      ],
+      "AccordionItemEnabledValidLeaveBackgroundColor": [
+        48,
+        48,
+        48
+      ],
+      "AccordionItemEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "AccordionItemCurrentEnabledValidLeaveBackgroundColor": [
+        64,
+        64,
+        64
+      ],
+      "MenuRowEnabledValidLeaveBackgroundColor": [
+        32,
+        32,
+        32
+      ],
+      "MenuRowEnabledValidLeaveForegroundColor": [
+        224,
+        224,
+        224
+      ],
+      "MenuRowEnabledValidLeaveBorderColor": [
+        96,
+        96,
+        96
+      ],
+      "MenuRowEnabledValidHoverBorderColor": [
+        136,
+        123,
+        214
+      ],
+      "MenuRowEnabledValidFocusBorderColor": [
+        136,
+        123,
+        214
+      ],
+      "DefaultSelectionBackColor": [
+        64,
+        192,
+        192
+      ],
+      "DefaultSelectionForeColor": [
+        0,
+        0,
+        0
+      ],
+      "CalendarHolidayCivilColor": [
+        214,
+        143,
+        120
+      ],
+      "CalendarHolidayCivilSoftColor": [
+        228,
+        176,
+        159
+      ],
+      "CalendarHolidayReligiousColor": [
+        214,
+        126,
+        212
+      ],
+      "CalendarHolidayReligiousSoftColor": [
+        228,
+        165,
+        225
+      ],
+      "CalendarHolidayMemorialColor": [
+        116,
+        143,
+        213
+      ],
+      "CalendarHolidayMemorialSoftColor": [
+        155,
+        176,
+        227
+      ]
+    }
+  }
+}

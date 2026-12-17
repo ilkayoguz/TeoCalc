@@ -10,11 +10,3 @@ public sealed record Teo67CardSnapshot(
 
   public const int DefaultRegisterCount = 26;
 }
-
-/// <summary>Optional calculator mode carried with a T-67 card snapshot.</summary>
-public sealed record Teo67CardModeSnapshot(
-  string Angle,
-  string Display,
-  int Digits,
-  byte FlagsHi,
-  byte FlagsLo);

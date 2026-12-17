@@ -66,9 +66,3 @@ public sealed class CalcBodyLayout
     KeySlots = KeySlots,
   };
 }
-
-public readonly record struct CalcBodySlots(
-  RectF Display,
-  RectF Switches,
-  RectF Keypad,
-  RectF Logo);

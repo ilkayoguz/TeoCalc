@@ -13,6 +13,8 @@
     <Compile Include="IReferenceEngine.cs" />
     <Compile Include="ReferenceEngineFactory.cs" />
     <Compile Include="ReferenceEngineRegistry.cs" />
+    <Compile Include="ReferenceEngineBinding.cs" />
+    <Compile Include="ReferenceEngineSnapshot.cs" />
     <Compile Include="ReferenceFormEngine.cs" />
     <Compile Include="EmulatorFirmwareGateway.cs" />
     <Compile Include="CalcFirmwareBootstrap.cs" />

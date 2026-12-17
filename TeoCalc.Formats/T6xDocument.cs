@@ -58,12 +58,3 @@ public sealed class T6xDocument
   /// <summary>Sparse 1-based register map (HP-65 RCL n ↔ index n).</summary>
   public Dictionary<int, double> Data { get; init; } = new();
 }
-
-public sealed class T6xLabelEntry
-{
-  public string Key { get; init; } = "";
-
-  public string Caption { get; init; } = "";
-
-  public string? Hint { get; init; }
-}

@@ -253,11 +253,3 @@ public static class Teo67CardProgramIo
     return null;
   }
 }
-
-/// <summary>Optional MODE line payload for card files.</summary>
-public sealed record Teo67CardMode(
-  string Angle,
-  string Display,
-  int Digits,
-  byte FlagsHi,
-  byte FlagsLo);

@@ -4,20 +4,6 @@ using TeoCalc.Formats;
 
 namespace TeoCalc.Rendering;
 
-public enum FaceplateLabelStyle
-{
-  Normal,
-  Vertical,
-}
-
-public readonly record struct FaceplateCell(
-  int KeyChartIndex,
-  int Row,
-  int Column,
-  int RowSpan = 1,
-  int ColSpan = 1,
-  FaceplateLabelStyle LabelStyle = FaceplateLabelStyle.Normal);
-
 /// <summary>HP Classic faceplate cell map; CapFace text lives in key.faceplate.json.</summary>
 public static class CalcFaceplateLayout
 {
