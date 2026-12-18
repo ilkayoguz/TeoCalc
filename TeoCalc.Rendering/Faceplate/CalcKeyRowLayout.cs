@@ -45,7 +45,7 @@ public static class CalcKeyRowLayout
         maxBelow = MathF.Max(maxBelow, CalcKeyPanelComponent.LabelBelowRef * scale);
       }
     }
-    else if (CalcModernBody.IsActive)
+    else if (CalcModernBody.Active)
     {
       if (maxAbove > 0f)
       {

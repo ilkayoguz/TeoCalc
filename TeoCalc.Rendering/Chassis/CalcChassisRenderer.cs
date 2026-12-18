@@ -136,7 +136,7 @@ public static class CalcChassisRenderer
     }
 
     RectF band = metrics.CardSlotBandRect(origin);
-    if (CalcModernBody.IsActive)
+    if (CalcModernBody.Active)
     {
       CalcCardSlotComponent.Draw(draw, band, metrics, origin, labels, labelsEnabled, skipText: skipText, cardInserted: cardInserted);
       return;
@@ -221,7 +221,7 @@ public static class CalcChassisRenderer
       scale,
       specs,
       (index, spec) => session.GetFaceplateSwitchNorm(index, spec),
-      modernChrome: CalcModernBody.IsActive,
+      modernChrome: CalcModernBody.Active,
       skipText: skipText);
   }
 
@@ -321,7 +321,7 @@ public static class CalcChassisRenderer
     CalcChassisMetrics metrics)
   {
     RectF panel = metrics.SwitchTrackRect(origin);
-    if (CalcModernBody.IsActive)
+    if (CalcModernBody.Active)
     {
       return (
         origin.Y + metrics.Layout.OnOffSwitchCenter.Y * metrics.Scale,
@@ -422,7 +422,7 @@ public static class CalcChassisRenderer
     bool paintLabels = true,
     bool paintKnob = true)
   {
-    bool modern = CalcModernBody.IsActive;
+    bool modern = CalcModernBody.Active;
     float trackWidth = (modern ? 76f : 58f) * scale;
     float trackHeight = (modern ? 10f : 8f) * scale;
     float knobWidth = (modern ? 26f : 22f) * scale;

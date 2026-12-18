@@ -29,7 +29,7 @@ public static class CalcBodyLayoutCatalog
   }
 
   public static CalcBodyLayout ResolveForFaceplate(CalcModelDefinition model, string family, string modelId) =>
-    CalcModernBody.IsActive || string.Equals(model.BodyLayoutId, Calc00dBodyLayout.LayoutId, StringComparison.OrdinalIgnoreCase)
+    CalcModernBody.Active || string.Equals(model.BodyLayoutId, Calc00dBodyLayout.LayoutId, StringComparison.OrdinalIgnoreCase)
       ? Calc00dBodyLayout.Resolve(family, modelId, model)
       : Resolve(model);
 

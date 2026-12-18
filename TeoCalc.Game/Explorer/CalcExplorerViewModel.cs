@@ -14,7 +14,7 @@ public sealed class CalcExplorerViewModel
 
   public string DisplayText { get; set; } = string.Empty;
 
-  public bool IsDisplayVisible { get; set; }
+  public bool DisplayVisible { get; set; }
 
   public string StatusLine { get; set; } = string.Empty;
 }

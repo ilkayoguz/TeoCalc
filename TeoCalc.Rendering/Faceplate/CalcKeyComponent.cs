@@ -179,7 +179,7 @@ public static class CalcKeyComponent
     {
       skirtInk = skirt.Modifier == CalcModifierKey.H
         ? CalcKeyLabelPalette.HShiftSkirtInk(visual.CapStyle, model.Id)
-        : CalcModernBody.IsActive
+        : CalcModernBody.Active
           ? CalcKeyLabelPalette.SkirtLabelInk(skirt.Text, visual.CapStyle, model.Id)
           : CalcFaceplateTheme.ResolveAnnotation(skirt.Modifier, skirt.Anchor, model);
     }

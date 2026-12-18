@@ -50,9 +50,9 @@ public sealed class CalcExplorerPresenter
     ViewModel.PowerOn = _session.PowerOn;
     ViewModel.ProgramMode = _session.ProgramMode;
     ViewModel.DisplayText = _session.DisplayText;
-    ViewModel.IsDisplayVisible = _session.IsDisplayVisible();
+    ViewModel.DisplayVisible = _session.IsDisplayVisible();
     ViewModel.StatusLine =
       $"{ViewModel.ProductLabel}  power={(ViewModel.PowerOn ? "on" : "off")}  " +
-      $"display={(ViewModel.IsDisplayVisible ? ViewModel.DisplayText : "off")}";
+      $"display={(ViewModel.DisplayVisible ? ViewModel.DisplayText : "off")}";
   }
 }

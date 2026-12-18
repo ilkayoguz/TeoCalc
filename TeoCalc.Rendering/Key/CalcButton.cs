@@ -53,7 +53,7 @@ public static class CalcButton
     uint? skirtInkOverride = null,
     bool skipText = false)
   {
-    if (!overlayOnly && CalcModernBody.IsActive)
+    if (!overlayOnly && CalcModernBody.Active)
     {
       return DrawModernFlat(
         draw,

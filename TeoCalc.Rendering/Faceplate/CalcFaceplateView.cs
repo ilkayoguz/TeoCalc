@@ -30,7 +30,7 @@ public static class CalcFaceplateView
     IReadOnlyList<FaceplateCell> cells = CalcFaceplateLayout.GetPhysicalCells(session.Model.Family, session.Model.Model);
 
     Vector2 bodySize = new(metrics.Width, metrics.Height);
-    if (CalcModernBody.IsActive)
+    if (CalcModernBody.Active)
     {
       Vector2 cursor = ImGui.GetCursorPos();
       ImGui.SetCursorPos(cursor + new Vector2(
@@ -140,7 +140,7 @@ public static class CalcFaceplateView
       DrawStaticSwitches(draw, origin, metrics, skipText);
     }
 
-    if (metrics.Layout.HasCardSlots && CalcModernBody.IsActive)
+    if (metrics.Layout.HasCardSlots && CalcModernBody.Active)
     {
       bool cardInserted = session?.CardInserted == true;
       CalcChassisRenderer.DrawCardSlots(
@@ -234,7 +234,7 @@ public static class CalcFaceplateView
       scale,
       specs,
       static (_, _) => 1f,
-      modernChrome: CalcModernBody.IsActive,
+      modernChrome: CalcModernBody.Active,
       skipText: skipText);
   }
 
@@ -402,7 +402,7 @@ public static class CalcFaceplateView
               faceplateModel,
               metrics.Scale,
               leftAlign,
-              drawWell: !CalcModernBody.IsActive,
+              drawWell: !CalcModernBody.Active,
               forcePressed: keyboardPressed,
               interactive: keyReady && calcPointerActive,
               skipText: skipText))
@@ -733,7 +733,7 @@ public static class CalcFaceplateView
 
   private static RectF ResolveDisplayRect(Vector2 origin, CalcChassisMetrics metrics)
   {
-    if (!CalcModernBody.IsActive)
+    if (!CalcModernBody.Active)
     {
       return metrics.DisplayRect(origin);
     }

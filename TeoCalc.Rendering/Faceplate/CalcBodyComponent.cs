@@ -20,7 +20,7 @@ public static class CalcBodyComponent
     CalcModelDefinition model,
     bool skipText = false)
   {
-    if (CalcModernBody.IsActive)
+    if (CalcModernBody.Active)
     {
       CalcModernBodyChrome.Draw(draw, origin, metrics, model, skipText: skipText);
       return;
@@ -66,7 +66,7 @@ public static class CalcBodyComponent
 
     CalcBodySlots slots = MeasureSlots(origin, metrics);
     DrawDisplayBezel(draw, slots.Display, scale);
-    if (!CalcModernBody.IsActive)
+    if (!CalcModernBody.Active)
     {
       DrawSwitchBand(draw, slots.Switches, scale);
       DrawKeypadChrome(draw, slots.Keypad, metrics);
@@ -83,7 +83,7 @@ public static class CalcBodyComponent
   private static void DrawDisplayBezel(ImDrawListPtr draw, RectF display, float scale)
   {
     draw.AddRectFilled(display.Min, display.Max, CalcChassisPalette.DisplayBezel, 5f * scale);
-    if (CalcModernBody.IsActive)
+    if (CalcModernBody.Active)
     {
       return;
     }
@@ -111,7 +111,7 @@ public static class CalcBodyComponent
   private static void DrawFaceplateGrain(ImDrawListPtr draw, Vector2 min, Vector2 max, float scale)
   {
     draw.AddRectFilled(min, max, CalcChassisPalette.Faceplate, 8f * scale);
-    if (CalcModernBody.IsActive)
+    if (CalcModernBody.Active)
     {
       DrawVerticalBrush(draw, min, max, scale);
       return;

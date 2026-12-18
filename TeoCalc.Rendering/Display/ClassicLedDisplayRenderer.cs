@@ -39,7 +39,7 @@ public static class ClassicLedDisplayRenderer
     float scale,
     string? ledText = null)
   {
-    bool modern = CalcModernBody.IsActive;
+    bool modern = CalcModernBody.Active;
     Vector2 min;
     Vector2 max;
     if (modern)
@@ -93,7 +93,7 @@ public static class ClassicLedDisplayRenderer
     float padY = 4f * scale;
     float innerWidth = MathF.Max(1f, max.X - min.X - padX * 2f);
     float innerHeight = MathF.Max(1f, max.Y - min.Y - padY * 2f);
-    float ratio = CalcModernBody.IsActive ? ModernLedFontHeightRatio : LedFontHeightRatio;
+    float ratio = CalcModernBody.Active ? ModernLedFontHeightRatio : LedFontHeightRatio;
     float fontSize = innerHeight * ratio;
 
     // Center the painted ink (not the font's em/line box) so left/right and top/bottom gaps match.
@@ -110,7 +110,7 @@ public static class ClassicLedDisplayRenderer
     Vector2 boldOffset = new(scale * 0.28f, 0f);
 
     draw.PushClipRect(min, max, true);
-    bool stretch = CalcModernBody.IsActive && text.Length > 1 && ink.Width + 1f < innerWidth;
+    bool stretch = CalcModernBody.Active && text.Length > 1 && ink.Width + 1f < innerWidth;
     if (stretch)
     {
       DrawLedStretched(draw, font, text, min.X + padX, max.X - padX, y, fontSize, glowOffset, boldOffset);
