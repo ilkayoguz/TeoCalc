@@ -455,7 +455,7 @@ public static class CalcSettingsModal
       {
         _showSaveAs = !_showSaveAs;
         _saveAsError = null;
-        _saveAsName = active.IsBuiltIn ? $"{active.Name} copy" : active.Name;
+        _saveAsName = active.BuiltIn ? $"{active.Name} copy" : active.Name;
       }
 
       ImGuiPointerStyle.MarkLastItemClickable();

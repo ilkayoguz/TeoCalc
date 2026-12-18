@@ -64,7 +64,7 @@ public static class CalcUserSettingsStore
       settings.Session.CustomProfiles =
       [
         .. profiles
-          .Where(p => !p.IsBuiltIn)
+          .Where(p => !p.BuiltIn)
           .Select(ToDto),
       ];
     });
@@ -100,7 +100,7 @@ public static class CalcUserSettingsStore
       Name = dto.Name?.Trim() ?? "",
       ExecutionSpeedIndex = Math.Clamp(dto.ExecutionSpeedIndex, 0, CalcExplorerSession.ExecutionSpeedStepCount - 1),
       ControlExecutionSpeed = dto.ControlExecutionSpeed,
-      IsBuiltIn = false,
+      BuiltIn = false,
     };
 
   private static SessionProfileDto ToDto(CalcSessionProfile profile) =>

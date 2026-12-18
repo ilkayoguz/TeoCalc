@@ -21,15 +21,15 @@ public static class ClassicFaceplateSvgAssets
 
   private static string LogoPath => FaceplateAssetPaths.ResolveFile("T-65", "HpLogo.svg");
 
-  public static bool Ready => Cache.IsInitialized && File.Exists(BodyPath);
+  public static bool Ready => Cache.Initialized && File.Exists(BodyPath);
 
   /// <summary>Body.svg chrome from faceplate-d03-layout.json companion (409×861).</summary>
   public static bool UseBodyChrome => false;
 
   /// <summary>Body/logo SVG cache is ready (key caps are procedural).</summary>
-  public static bool CanDrawKeyCaps => Cache.IsInitialized;
+  public static bool CanDrawKeyCaps => Cache.Initialized;
 
-  public static bool CanDrawCardSlotLabels => Cache.IsInitialized;
+  public static bool CanDrawCardSlotLabels => Cache.Initialized;
 
   public static void TryInitialize(GL gl)
   {
@@ -58,7 +58,7 @@ public static class ClassicFaceplateSvgAssets
       return;
     }
 
-    if (Cache.IsInitialized && File.Exists(LogoPath))
+    if (Cache.Initialized && File.Exists(LogoPath))
     {
       int w = Math.Max(1, (int)MathF.Ceiling((logoMax.X - logoMin.X) * 5f));
       int h = Math.Max(1, (int)MathF.Ceiling((logoMax.Y - logoMin.Y) * 5f));
@@ -97,7 +97,7 @@ public static class ClassicFaceplateSvgAssets
     out float logoRightEdge)
   {
     logoRightEdge = stripMin.X;
-    if (!Cache.IsInitialized || !File.Exists(LogoPath))
+    if (!Cache.Initialized || !File.Exists(LogoPath))
     {
       return false;
     }

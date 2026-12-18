@@ -16,7 +16,7 @@ internal sealed class SvgRasterCache : IDisposable
   private readonly Dictionary<string, Slot> _slots = new(StringComparer.OrdinalIgnoreCase);
   private GL? _gl;
 
-  public bool IsInitialized => _gl is not null;
+  public bool Initialized => _gl is not null;
 
   public void Initialize(GL gl)
   {

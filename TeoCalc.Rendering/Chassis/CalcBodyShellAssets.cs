@@ -15,7 +15,7 @@ public static class CalcBodyShellAssets
 
   private static string ShellPath => TeoCalcPaths.ResourcePath("Engine/Shared/Assets/calc-body-shell.png");
 
-  public static bool Ready => Cache.IsInitialized && File.Exists(ShellPath);
+  public static bool Ready => Cache.Initialized && File.Exists(ShellPath);
 
   /// <summary>Bitmap shell disabled — Modern body is drawn procedurally.</summary>
   public static bool UseForCurrentTheme => false;

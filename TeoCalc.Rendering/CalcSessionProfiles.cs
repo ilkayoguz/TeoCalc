@@ -102,7 +102,7 @@ public static class CalcSessionProfiles
       Name = name,
       ExecutionSpeedIndex = speedIndex,
       ControlExecutionSpeed = _working!.ControlExecutionSpeed,
-      IsBuiltIn = false,
+      BuiltIn = false,
     };
 
     List<CalcSessionProfile> customs = [.. CalcUserSettingsStore.LoadCustomSessionProfiles()];
@@ -132,7 +132,7 @@ public static class CalcSessionProfiles
 
   private static void PersistWorkingIfCustom()
   {
-    if (_working is null || _working.IsBuiltIn || _workingId is null)
+    if (_working is null || _working.BuiltIn || _workingId is null)
     {
       return;
     }

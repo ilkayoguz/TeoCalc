@@ -27,7 +27,7 @@ public static class CalcModernSvgAssets
   private static string TeoMarkPath =>
     TeoBrandRasterGate.PickExisting(TeoMarkOriginPath, CalcAppTheme.DarkChrome);
 
-  public static bool Ready => Cache.IsInitialized && (File.Exists(TeoMarkPath) || File.Exists(HpMarkPath));
+  public static bool Ready => Cache.Initialized && (File.Exists(TeoMarkPath) || File.Exists(HpMarkPath));
 
   public static void TryInitialize(GL gl) => Cache.Initialize(gl);
 
@@ -36,7 +36,7 @@ public static class CalcModernSvgAssets
   /// <summary>Direct Svg.Skia raster of TeoMark.svg into an OpenGL texture.</summary>
   public static bool TryDrawTeoMark(ImDrawListPtr draw, Vector2 min, Vector2 max)
   {
-    if (!Cache.IsInitialized || !File.Exists(TeoMarkPath))
+    if (!Cache.Initialized || !File.Exists(TeoMarkPath))
     {
       return false;
     }
@@ -50,7 +50,7 @@ public static class CalcModernSvgAssets
 
   public static bool TryDrawHpMark(ImDrawListPtr draw, Vector2 min, Vector2 max)
   {
-    if (!Cache.IsInitialized || !File.Exists(HpMarkPath))
+    if (!Cache.Initialized || !File.Exists(HpMarkPath))
     {
       return false;
     }

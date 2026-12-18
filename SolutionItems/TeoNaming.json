@@ -1,0 +1,16 @@
+{
+  "MemberNames": {
+    "Bool": {
+      "RetiredPrefixes": [ "Is", "Are" ],
+      "AllowedPrefixes": [ "Has", "Can", "Should" ],
+      "Exceptions": [ 
+"IsPower", "IsTouchSource"
+ ]
+    }
+  },
+  "TypeNames": {
+    "Scope": {
+      "ExemptAssemblies": [ "*Test", "*Tests", "*TestSupport", "Teo.Analyzers" ]
+    }
+  }
+}

@@ -79,7 +79,7 @@ public sealed class CalcSessionProfileTests
       session.SetExecutionSpeedIndex(3);
       Assert.IsTrue(CalcSessionProfiles.TrySaveAs(name, session, out string? error), error);
       Assert.AreEqual(name, CalcSessionProfiles.Active.Name);
-      Assert.IsFalse(CalcSessionProfiles.Active.IsBuiltIn);
+      Assert.IsFalse(CalcSessionProfiles.Active.BuiltIn);
       Assert.AreEqual(3, CalcSessionProfiles.Active.ExecutionSpeedIndex);
       Assert.IsTrue(
         CalcUserSettingsStore.LoadCustomSessionProfiles().Any(p => p.Name == name));

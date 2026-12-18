@@ -26,3 +26,28 @@ csharp_style_var_when_type_is_apparent = false:warning
 
 dotnet_diagnostic.IDE0008.severity = warning
 dotnet_diagnostic.IDE0290.severity = warning
+
+# Teo analyzers: only TEO0027 (bool member prefix) is enforced for now;
+# the other Teo rules wait for their own naming waves.
+[*.cs]
+dotnet_diagnostic.TEO0001.severity = none
+dotnet_diagnostic.TEO0003.severity = none
+dotnet_diagnostic.TEO0004.severity = none
+dotnet_diagnostic.TEO0005.severity = none
+dotnet_diagnostic.TEO0010.severity = none
+dotnet_diagnostic.TEO0011.severity = none
+dotnet_diagnostic.TEO0012.severity = none
+dotnet_diagnostic.TEO0013.severity = none
+dotnet_diagnostic.TEO0014.severity = none
+dotnet_diagnostic.TEO0015.severity = none
+dotnet_diagnostic.TEO0016.severity = none
+dotnet_diagnostic.TEO0017.severity = none
+dotnet_diagnostic.TEO0018.severity = none
+dotnet_diagnostic.TEO0019.severity = none
+dotnet_diagnostic.TEO0020.severity = none
+dotnet_diagnostic.TEO0022.severity = none
+dotnet_diagnostic.TEO0023.severity = none
+dotnet_diagnostic.TEO0024.severity = none
+dotnet_diagnostic.TEO0025.severity = none
+dotnet_diagnostic.TEO0026.severity = none
+dotnet_diagnostic.TEO0028.severity = none

@@ -13,7 +13,7 @@ public static class CalcFaceplatePointer
   private static StandardCursor _cursor = StandardCursor.Default;
 
   /// <summary>True when the mouse is over a key or slider switch (set by the faceplate view).</summary>
-  public static bool IsOverInteractive { get; private set; }
+  public static bool OverInteractive { get; private set; }
 
   /// <summary>
   /// True when the mouse is over a scrollable side-panel / Studio ImGui region.
@@ -118,7 +118,7 @@ public static class CalcFaceplatePointer
     // Remember last frame’s scrollable hover before clearing (NewFrame already ran).
     s_wasOverScrollableUi = OverScrollableUi;
     _cursor = StandardCursor.Default;
-    IsOverInteractive = false;
+    OverInteractive = false;
     ImGuiModalHost.BeginFrame();
     OverScrollableUi = false;
   }
@@ -361,7 +361,7 @@ public static class CalcFaceplatePointer
       || (session is not null && CalcChassisRenderer.IsMouseOverSwitch(mouse, origin, metrics, session, powerOn));
     if (overSwitch)
     {
-      IsOverInteractive = true;
+      OverInteractive = true;
       RequestHandCursor();
       ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
       return;
@@ -369,7 +369,7 @@ public static class CalcFaceplatePointer
 
     if (anyKeyHoveredFromImGui || (powerOn && IsMouseOverAnyKey(mouse, origin, metrics, cells, keyChart)))
     {
-      IsOverInteractive = true;
+      OverInteractive = true;
       RequestHandCursor();
       ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
     }

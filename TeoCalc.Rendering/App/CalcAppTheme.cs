@@ -14,7 +14,7 @@ public static class CalcAppTheme
 {
   private static AppThemeService? _service;
 
-  public static bool IsInitialized => _service is not null;
+  public static bool Initialized => _service is not null;
 
   public static AppThemeService Service =>
     _service ?? throw new InvalidOperationException("CalcAppTheme.Initialize must run before use.");

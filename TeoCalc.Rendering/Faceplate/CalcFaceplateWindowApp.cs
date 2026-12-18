@@ -864,7 +864,7 @@ public sealed class CalcFaceplateHost : IDisposable
     }
 
     bool canStartDrag = onTitleStrip
-      || (!CalcFaceplatePointer.IsOverInteractive
+      || (!CalcFaceplatePointer.OverInteractive
           && !CalcFaceplatePointer.OverScrollableUi);
     if (!canStartDrag)
     {

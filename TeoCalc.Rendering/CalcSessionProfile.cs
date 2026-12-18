@@ -18,7 +18,7 @@ public sealed class CalcSessionProfile
   /// <summary>When true, selecting/applying this profile sets free-run speed.</summary>
   public bool ControlExecutionSpeed { get; set; } = true;
 
-  public bool IsBuiltIn { get; init; }
+  public bool BuiltIn { get; init; }
 
   public static IReadOnlyList<CalcSessionProfile> BuiltIns { get; } =
   [
@@ -28,7 +28,7 @@ public sealed class CalcSessionProfile
       Name = "Slow",
       ExecutionSpeedIndex = 0,
       ControlExecutionSpeed = true,
-      IsBuiltIn = true,
+      BuiltIn = true,
     },
     new()
     {
@@ -36,7 +36,7 @@ public sealed class CalcSessionProfile
       Name = "Standard",
       ExecutionSpeedIndex = 2,
       ControlExecutionSpeed = true,
-      IsBuiltIn = true,
+      BuiltIn = true,
     },
     new()
     {
@@ -44,7 +44,7 @@ public sealed class CalcSessionProfile
       Name = "Fast",
       ExecutionSpeedIndex = 4,
       ControlExecutionSpeed = true,
-      IsBuiltIn = true,
+      BuiltIn = true,
     },
     new()
     {
@@ -52,7 +52,7 @@ public sealed class CalcSessionProfile
       Name = "Max",
       ExecutionSpeedIndex = 6,
       ControlExecutionSpeed = true,
-      IsBuiltIn = true,
+      BuiltIn = true,
     },
   ];
 
@@ -63,6 +63,6 @@ public sealed class CalcSessionProfile
       Name = newName ?? Name,
       ExecutionSpeedIndex = ExecutionSpeedIndex,
       ControlExecutionSpeed = ControlExecutionSpeed,
-      IsBuiltIn = builtIn ?? IsBuiltIn,
+      BuiltIn = builtIn ?? BuiltIn,
     };
 }
