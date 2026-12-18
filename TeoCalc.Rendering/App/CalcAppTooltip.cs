@@ -14,7 +14,7 @@ internal static class CalcAppTooltip
   public static void Set(string text)
   {
     if (string.IsNullOrEmpty(text)
-        || ImGuiModalHost.IsBlockingUnderlay
+        || ImGuiModalHost.BlockingUnderlay
         || CalcRegisterEditor.IsOpen
         || CalcCardFilePicker.IsOpen
         || CalcSettingsModal.IsOpen

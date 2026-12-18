@@ -726,7 +726,7 @@ public sealed class CalcFaceplateHost : IDisposable
       new System.Numerics.Vector2(MathF.Max(1f, SidePanelWidthPx - 20f), MathF.Max(1f, contentHeight - 20f)),
       ImGuiChildFlags.None,
       sideFlags);
-    if (!ImGuiModalHost.IsBlockingUnderlay
+    if (!ImGuiModalHost.BlockingUnderlay
         && ImGui.IsWindowHovered(
           ImGuiHoveredFlags.AllowWhenBlockedByActiveItem
           | ImGuiHoveredFlags.ChildWindows))
@@ -780,8 +780,8 @@ public sealed class CalcFaceplateHost : IDisposable
   private void HandleFramelessChrome()
   {
     // Modal dialogs own pointer drag; do not move the OS host underneath them.
-    if (ImGuiModalHost.IsBlockingUnderlay
-        || ImGuiModalHost.IsDragging
+    if (ImGuiModalHost.BlockingUnderlay
+        || ImGuiModalHost.Dragging
         || CalcSettingsModal.IsOpen
         || CalcRegisterEditor.IsOpen
         || CalcCardFilePicker.IsOpen

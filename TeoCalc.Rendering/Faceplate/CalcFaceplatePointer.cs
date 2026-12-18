@@ -343,7 +343,7 @@ public static class CalcFaceplatePointer
   {
     _ = programMode;
 
-    if (ImGuiModalHost.IsBlockingUnderlay)
+    if (ImGuiModalHost.BlockingUnderlay)
     {
       return;
     }
@@ -378,7 +378,7 @@ public static class CalcFaceplatePointer
   /// <summary>Apply OS cursor after ImGuiController.Render (Silk may overwrite in-frame cursor).</summary>
   public static void ApplyPendingCursor(IInputContext? input)
   {
-    if (ImGuiPointerStyle.IsWantsHandCursor)
+    if (ImGuiPointerStyle.WantsHandCursor)
     {
       RequestHandCursor();
     }

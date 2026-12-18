@@ -403,8 +403,8 @@ public static class CalcExplorerApp
       return;
     }
 
-    if (ImGuiModalHost.IsBlockingUnderlay
-        || ImGuiModalHost.IsDragging
+    if (ImGuiModalHost.BlockingUnderlay
+        || ImGuiModalHost.Dragging
         || CalcSettingsModal.IsOpen
         || CalcAboutModal.IsOpen)
     {

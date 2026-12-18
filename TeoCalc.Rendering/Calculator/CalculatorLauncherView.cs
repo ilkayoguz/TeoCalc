@@ -71,7 +71,7 @@ public static class CalculatorLauncherView
     openSelected |= DrawIconGrid(launcher, content.Width - metrics.PadX * 2f, metrics);
     ImGui.PopClipRect();
 
-    if (NavPointerStyle.WantsHandCursor || ImGuiPointerStyle.IsWantsHandCursor)
+    if (NavPointerStyle.WantsHandCursor || ImGuiPointerStyle.WantsHandCursor)
     {
       CalcFaceplatePointer.RequestHandCursor();
       ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
