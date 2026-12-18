@@ -85,10 +85,10 @@ public static class ClassicFaceplateGlyphs
   }
 
   private static float SansGlyphWidth(string text, float size) =>
-    CalcFaceplateFonts.IsReady ? CalcFaceplateFonts.SansWidth(text, size) : size * 0.55f;
+    CalcFaceplateFonts.Ready ? CalcFaceplateFonts.SansWidth(text, size) : size * 0.55f;
 
   private static float MathGlyphWidth(string text, float size) =>
-    CalcFaceplateFonts.IsMathReady ? CalcFaceplateFonts.MathWidth(text, size) : size * 0.48f;
+    CalcFaceplateFonts.MathReady ? CalcFaceplateFonts.MathWidth(text, size) : size * 0.48f;
 
   private static float MeasureDeltaWidth(float fontSize) => fontSize * 0.72f + MeasureDeltaTrailGap(fontSize);
 
@@ -100,16 +100,16 @@ public static class ClassicFaceplateGlyphs
   private static float MeasureXHatWidth(float fontSize) => MathGlyphWidth("x", fontSize);
 
   private static Vector2 SansGlyphSize(string text, float size) =>
-    CalcFaceplateFonts.IsReady ? CalcFaceplateFonts.MeasureSans(text, size) : new Vector2(size * 0.55f, size);
+    CalcFaceplateFonts.Ready ? CalcFaceplateFonts.MeasureSans(text, size) : new Vector2(size * 0.55f, size);
 
   private static Vector2 MathGlyphSize(string text, float size) =>
-    CalcFaceplateFonts.IsMathReady ? CalcFaceplateFonts.MeasureMath(text, size) : new Vector2(size * 0.48f, size * 0.72f);
+    CalcFaceplateFonts.MathReady ? CalcFaceplateFonts.MeasureMath(text, size) : new Vector2(size * 0.48f, size * 0.72f);
 
   public static LabelSize Measure(string text, float fontSize)
   {
     if (IsRegisterRowLetter(text))
     {
-      Vector2 size = CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady
+      Vector2 size = CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady
         ? CalcFaceplateFonts.MeasureArialBold(text, fontSize)
         : ImGui.GetFont().CalcTextSizeA(fontSize, float.MaxValue, 0f, text);
       return new(size.X, size.Y);
@@ -1572,13 +1572,13 @@ public static class ClassicFaceplateGlyphs
     PlainGlyphSize(text, size).Y;
 
   private static Vector2 PlainGlyphSize(string text, float size) =>
-    CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady
+    CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady
       ? CalcFaceplateFonts.MeasureArialBold(text, size)
       : ImGui.GetFont().CalcTextSizeA(size, float.MaxValue, 0f, text);
 
   private static float DrawPlainGlyph(ImDrawListPtr draw, string text, float x, float y, float size, uint color)
   {
-    if (CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady)
+    if (CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady)
     {
       return CalcFaceplateFonts.DrawArialBoldTop(draw, text, x, y, size, color);
     }
@@ -1593,7 +1593,7 @@ public static class ClassicFaceplateGlyphs
 
   public static float DrawArialBoldGlyph(ImDrawListPtr draw, string text, float x, float y, float size, uint color)
   {
-    if (CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady)
+    if (CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady)
     {
       return CalcFaceplateFonts.DrawArialBoldTop(draw, text, x, y, size, color);
     }
@@ -1620,7 +1620,7 @@ public static class ClassicFaceplateGlyphs
 
   private static float DrawSansGlyph(ImDrawListPtr draw, string text, float x, float y, float size, uint color)
   {
-    if (CalcFaceplateFonts.IsReady)
+    if (CalcFaceplateFonts.Ready)
     {
       return CalcFaceplateFonts.DrawSansTop(draw, text, x, y, size, color);
     }
@@ -1630,7 +1630,7 @@ public static class ClassicFaceplateGlyphs
 
   private static float DrawMathGlyph(ImDrawListPtr draw, string text, float x, float y, float size, uint color)
   {
-    if (CalcFaceplateFonts.IsMathReady)
+    if (CalcFaceplateFonts.MathReady)
     {
       return CalcFaceplateFonts.DrawMathTop(draw, text, x, y, size, color);
     }
@@ -1697,7 +1697,7 @@ public static class ClassicFaceplateGlyphs
 
   private static float DrawMathX(ImDrawListPtr draw, float x, float y, float fontSize, uint color, float scale)
   {
-    if (CalcFaceplateFonts.IsMathReady)
+    if (CalcFaceplateFonts.MathReady)
     {
       return CalcFaceplateFonts.DrawMathTop(draw, "x", x, y, fontSize, color);
     }
@@ -1707,7 +1707,7 @@ public static class ClassicFaceplateGlyphs
 
   private static float DrawMathY(ImDrawListPtr draw, float x, float y, float fontSize, uint color, float scale)
   {
-    if (CalcFaceplateFonts.IsMathReady)
+    if (CalcFaceplateFonts.MathReady)
     {
       return CalcFaceplateFonts.DrawMathTop(draw, "y", x, y, fontSize, color);
     }
@@ -2005,7 +2005,7 @@ public static class ClassicFaceplateGlyphs
     float midY = bandMode ? y + fontSize * 0.5f : y + fontSize * 0.4f;
     Vector2 dim = MathGlyphSize(glyph, fontSize);
     CalcFaceplateFonts.FontInkBounds ink = CalcFaceplateFonts.MeasureMathInk(glyph, fontSize);
-    float top = CalcFaceplateFonts.IsMathReady && ink.Height > 0.01f
+    float top = CalcFaceplateFonts.MathReady && ink.Height > 0.01f
       ? midY - ink.Top - ink.Height * 0.5f
       : midY - dim.Y * 0.5f;
     float w = capital
@@ -2014,7 +2014,7 @@ public static class ClassicFaceplateGlyphs
     float stroke = MathF.Max(1.05f, fontSize * 0.08f);
     // Glyph Y0 is the font cell top; lowercase x strokes sit lower inside the cell.
     float visualTop = top;
-    if (CalcFaceplateFonts.IsMathReady && ink.Height > 0.01f)
+    if (CalcFaceplateFonts.MathReady && ink.Height > 0.01f)
     {
       float descenderBand = MathF.Max(0f, dim.Y - ink.Top - ink.Height);
       visualTop = top + ink.Top + descenderBand * 0.20f + ink.Height * (capital ? 0.06f : 0.11f);
@@ -2042,12 +2042,12 @@ public static class ClassicFaceplateGlyphs
     float midY = bandMode ? y + fontSize * 0.5f : y + fontSize * 0.4f;
     Vector2 dim = MathGlyphSize("y", fontSize);
     CalcFaceplateFonts.FontInkBounds ink = CalcFaceplateFonts.MeasureMathInk("y", fontSize);
-    float top = CalcFaceplateFonts.IsMathReady && ink.Height > 0.01f
+    float top = CalcFaceplateFonts.MathReady && ink.Height > 0.01f
       ? midY - ink.Top - ink.Height * 0.5f
       : midY - dim.Y * 0.5f;
     float w = DrawMathY(draw, x, top, fontSize, color, scale);
     float visualTop = top;
-    if (CalcFaceplateFonts.IsMathReady && ink.Height > 0.01f)
+    if (CalcFaceplateFonts.MathReady && ink.Height > 0.01f)
     {
       float descenderBand = MathF.Max(0f, dim.Y - ink.Top - ink.Height);
       visualTop = top + ink.Top + descenderBand * 0.20f + ink.Height * 0.11f;
@@ -2074,12 +2074,12 @@ public static class ClassicFaceplateGlyphs
     float midY = bandMode ? y + fontSize * 0.5f : y + fontSize * 0.4f;
     Vector2 dim = MathGlyphSize("x", fontSize);
     CalcFaceplateFonts.FontInkBounds ink = CalcFaceplateFonts.MeasureMathInk("x", fontSize);
-    float top = CalcFaceplateFonts.IsMathReady && ink.Height > 0.01f
+    float top = CalcFaceplateFonts.MathReady && ink.Height > 0.01f
       ? midY - ink.Top - ink.Height * 0.5f
       : midY - dim.Y * 0.5f;
     float w = DrawMathX(draw, x, top, fontSize, color, scale);
     float visualTop = top;
-    if (CalcFaceplateFonts.IsMathReady && ink.Height > 0.01f)
+    if (CalcFaceplateFonts.MathReady && ink.Height > 0.01f)
     {
       float descenderBand = MathF.Max(0f, dim.Y - ink.Top - ink.Height);
       visualTop = top + ink.Top + descenderBand * 0.20f + ink.Height * 0.11f;
@@ -2917,7 +2917,7 @@ public static class ClassicFaceplateGlyphs
     uint color,
     bool bold)
   {
-    if (bold && CalcFaceplateFonts.IsReady)
+    if (bold && CalcFaceplateFonts.Ready)
     {
       return CalcFaceplateFonts.DrawSansTop(draw, text, x, y, fontSize, color);
     }
@@ -3065,7 +3065,7 @@ public static class ClassicFaceplateGlyphs
       }
       if (text[i] == 'x' || text[i] == 'y')
       {
-        width += CalcFaceplateFonts.IsMathReady
+        width += CalcFaceplateFonts.MathReady
           ? CalcFaceplateFonts.MathWidth(text[i].ToString(), fontSize)
           : fontSize * 0.48f;
         i++;
@@ -3088,7 +3088,7 @@ public static class ClassicFaceplateGlyphs
       {
         width += useArial || IsRegisterRowLetter(run)
           ? ArialBoldGlyphWidth(run, fontSize)
-          : CalcFaceplateFonts.IsReady
+          : CalcFaceplateFonts.Ready
             ? CalcFaceplateFonts.SansWidth(run, fontSize)
             : ImGui.GetFont().CalcTextSizeA(fontSize, float.MaxValue, 0f, run).X;
       }
@@ -3104,7 +3104,7 @@ public static class ClassicFaceplateGlyphs
       return fontSize * 0.96f;
     }
 
-    if (CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady)
+    if (CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady)
     {
       if (IsPlainArialSkirtLabel(text))
       {
@@ -3170,7 +3170,7 @@ public static class ClassicFaceplateGlyphs
     && !IsPatternStart(text, 0);
 
   private static Vector2 PlainArialBoldSize(string text, float size) =>
-    CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady
+    CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady
       ? CalcFaceplateFonts.MeasureArialBold(text, size)
       : ImGui.GetFont().CalcTextSizeA(size, float.MaxValue, 0f, text);
 

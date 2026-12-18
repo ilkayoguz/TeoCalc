@@ -10,7 +10,7 @@ public static class CardSlotExchangeArt
   private static string ArrowPath =>
     FaceplateAssetPaths.ResolveFile("T-65", "CardSlot", "exchange-arrow-up.svg");
 
-  public static bool IsReady =>
+  public static bool Ready =>
     ClassicFaceplateSvgAssets.CanDrawCardSlotLabels && File.Exists(ArrowPath);
 
   public static float MeasureWidth(float glyphHeight) =>
@@ -33,7 +33,7 @@ public static class CardSlotExchangeArt
     int rasterW = Math.Max(1, (int)MathF.Ceiling(w * 4f * scale));
     int rasterH = Math.Max(1, (int)MathF.Ceiling(chevronH * 4f * scale));
 
-    if (IsReady)
+    if (Ready)
     {
       ClassicFaceplateSvgAssets.TryDrawSvgRotated(
         draw,

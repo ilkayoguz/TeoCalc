@@ -413,9 +413,9 @@ public static class CalcSwitchComponent
   }
 
   private static ImFontPtr ResolveFont() =>
-    CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady
+    CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady
       ? CalcFaceplateFonts.ArialBold
-      : (CalcFaceplateFonts.IsReady ? CalcFaceplateFonts.SansBold : ImGui.GetFont());
+      : (CalcFaceplateFonts.Ready ? CalcFaceplateFonts.SansBold : ImGui.GetFont());
 
   private static float MeasureLabelWidth(ImFontPtr font, float fontSize, string text)
   {

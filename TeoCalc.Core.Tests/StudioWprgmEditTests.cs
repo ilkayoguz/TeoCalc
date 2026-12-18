@@ -25,17 +25,17 @@ public sealed class StudioWprgmEditTests
   public void PowerOn_Baseline_IsNotDirty()
   {
     using CalcExplorerSession session = CreateHp65Session();
-    Assert.IsFalse(session.IsProgramDirty);
+    Assert.IsFalse(session.ProgramDirty);
   }
 
   [TestMethod]
   public void Wprgm_NoEdits_LeavesRunWithoutConfirm()
   {
     using CalcExplorerSession session = CreateHp65Session();
-    Assert.IsFalse(session.IsProgramDirty);
+    Assert.IsFalse(session.ProgramDirty);
     session.ToggleProgramModeTo(true);
     Assert.IsTrue(session.ProgramMode);
-    Assert.IsFalse(session.IsProgramDirty, "Entering W/PRGM alone must not mark dirty.");
+    Assert.IsFalse(session.ProgramDirty, "Entering W/PRGM alone must not mark dirty.");
 
     session.ToggleProgramModeTo(false);
     Assert.IsFalse(session.PendingLeaveProgramConfirm);
@@ -47,18 +47,18 @@ public sealed class StudioWprgmEditTests
   {
     using CalcExplorerSession session = CreateHp65Session();
     Assert.IsTrue(session.TryApplyProgramCodes([7], out string? applyError), applyError);
-    Assert.IsTrue(session.IsProgramDirty, "dirty vs card before entering W/PRGM");
+    Assert.IsTrue(session.ProgramDirty, "dirty vs card before entering W/PRGM");
 
     session.ToggleProgramModeTo(true);
     Assert.IsTrue(session.ProgramMode);
     // Still dirty vs card, but this W/PRGM visit made no further edits.
-    Assert.IsTrue(session.IsProgramDirty);
+    Assert.IsTrue(session.ProgramDirty);
     session.ToggleProgramModeTo(false);
     Assert.IsFalse(
       session.PendingLeaveProgramConfirm,
       "Leave confirm is for edits during this W/PRGM visit only.");
     Assert.IsFalse(session.ProgramMode);
-    Assert.IsTrue(session.IsProgramDirty, "card-relative dirty preserved in RUN");
+    Assert.IsTrue(session.ProgramDirty, "card-relative dirty preserved in RUN");
   }
 
   [TestMethod]
@@ -69,15 +69,15 @@ public sealed class StudioWprgmEditTests
       CalcCardPanelComponent.SampleCardsDirectory(),
       CalcCardPanelComponent.SampleHp65T65FileName);
     Assert.IsTrue(session.TryLoadCardProgram(path, out string? error), error);
-    Assert.IsFalse(session.IsProgramDirty);
+    Assert.IsFalse(session.ProgramDirty);
 
     Assert.IsTrue(session.TrySetProgramStartStep(3));
     Assert.IsFalse(
-      session.IsProgramDirty,
+      session.ProgramDirty,
       "PTR seek must not dirty — only opcode content counts.");
 
     session.ToggleProgramModeTo(true);
-    Assert.IsFalse(session.IsProgramDirty);
+    Assert.IsFalse(session.ProgramDirty);
     session.ToggleProgramModeTo(false);
     Assert.IsFalse(session.PendingLeaveProgramConfirm);
     Assert.IsFalse(session.ProgramMode);
@@ -117,7 +117,7 @@ public sealed class StudioWprgmEditTests
 
     // Editor / paste path writes RAM directly (faceplate keys also mutate RAM in W/PRGM).
     Assert.IsTrue(session.TryApplyProgramCodes([7], out string? applyError), applyError);
-    Assert.IsTrue(session.IsProgramDirty, "Program RAM edit should dirty vs power-on baseline.");
+    Assert.IsTrue(session.ProgramDirty, "Program RAM edit should dirty vs power-on baseline.");
 
     session.ToggleProgramModeTo(false);
     Assert.IsTrue(session.PendingLeaveProgramConfirm);
@@ -131,7 +131,7 @@ public sealed class StudioWprgmEditTests
     Assert.IsTrue(session.PendingLeaveProgramConfirm);
     session.ConfirmDiscardProgramEditsAndRun();
     Assert.IsFalse(session.ProgramMode);
-    Assert.IsTrue(session.IsProgramDirty, "Don't Save keeps RAM dirty vs last card snapshot.");
+    Assert.IsTrue(session.ProgramDirty, "Don't Save keeps RAM dirty vs last card snapshot.");
   }
 
   [TestMethod]
@@ -175,7 +175,7 @@ public sealed class StudioWprgmEditTests
     // Flip a mid content byte so we dirty without relying on merge geometry.
     codes[2] = (byte)(codes[2] == 0 ? 1 : 0);
     Assert.IsTrue(session.TryApplyProgramCodes(codes, out string? applyError), applyError);
-    Assert.IsTrue(session.IsProgramDirty);
+    Assert.IsTrue(session.ProgramDirty);
     Assert.IsNotNull(session.StudioCardAuthoringSteps);
     Assert.AreEqual(
       authored,
@@ -279,13 +279,13 @@ public sealed class StudioWprgmEditTests
     using CalcExplorerSession session = CreateHp65Session();
     session.ToggleProgramModeTo(true);
     Assert.IsTrue(session.TryApplyProgramCodes([1], out string? applyError), applyError);
-    Assert.IsTrue(session.IsProgramDirty);
+    Assert.IsTrue(session.ProgramDirty);
 
     string path = Path.Combine(Path.GetTempPath(), $"teocalc-wprgm-{Guid.NewGuid():N}.t65");
     try
     {
       Assert.IsTrue(session.TrySaveCardProgram(path, out string? error), error);
-      Assert.IsFalse(session.IsProgramDirty);
+      Assert.IsFalse(session.ProgramDirty);
       Assert.IsFalse(session.CardInserted, "Save without prior Load is export-only.");
     }
     finally

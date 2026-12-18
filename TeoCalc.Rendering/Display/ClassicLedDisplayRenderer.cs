@@ -60,7 +60,7 @@ public static class ClassicLedDisplayRenderer
       return;
     }
 
-    if (CalcFaceplateFonts.IsLedDisplayReady)
+    if (CalcFaceplateFonts.LedDisplayReady)
     {
       string text = ledText ?? ClassicDisplayFormatter.ToLedFontText(
         registers,

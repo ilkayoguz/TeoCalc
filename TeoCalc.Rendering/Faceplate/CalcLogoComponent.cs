@@ -83,7 +83,7 @@ public static class CalcLogoComponent
     if (!skipText)
     {
       float fontSize = markSize * 0.36f;
-      ImFontPtr font = CalcFaceplateFonts.IsArialBoldReady ? CalcFaceplateFonts.ArialBold : ImGui.GetFont();
+      ImFontPtr font = CalcFaceplateFonts.ArialBoldReady ? CalcFaceplateFonts.ArialBold : ImGui.GetFont();
       Vector2 textSize = font.CalcTextSizeA(fontSize, float.MaxValue, 0f, "hp");
       draw.AddText(font, fontSize, center - textSize * 0.5f, hpInk, "hp");
     }

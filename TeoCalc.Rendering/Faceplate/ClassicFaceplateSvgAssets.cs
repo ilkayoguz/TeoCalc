@@ -21,7 +21,7 @@ public static class ClassicFaceplateSvgAssets
 
   private static string LogoPath => FaceplateAssetPaths.ResolveFile("T-65", "HpLogo.svg");
 
-  public static bool IsReady => Cache.IsInitialized && File.Exists(BodyPath);
+  public static bool Ready => Cache.IsInitialized && File.Exists(BodyPath);
 
   /// <summary>Body.svg chrome from faceplate-d03-layout.json companion (409×861).</summary>
   public static bool UseBodyChrome => false;
@@ -38,7 +38,7 @@ public static class ClassicFaceplateSvgAssets
 
   public static void DrawBody(ImDrawListPtr draw, Vector2 origin, CalcChassisMetrics metrics)
   {
-    if (!IsReady)
+    if (!Ready)
     {
       return;
     }

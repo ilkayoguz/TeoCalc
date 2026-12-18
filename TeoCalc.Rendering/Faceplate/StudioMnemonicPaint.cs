@@ -566,11 +566,11 @@ public static class StudioMnemonicPaint
     }
 
     float s = StudioListingScale;
-    ImFontPtr font = CalcFaceplateFonts.IsLedDisplayReady
+    ImFontPtr font = CalcFaceplateFonts.LedDisplayReady
       ? CalcFaceplateFonts.LedDisplay
       : ImGui.GetFont();
     // GetFontSize already reflects PushListingScale when active; still multiply base LED ratio.
-    float fontSize = ImGui.GetFontSize() * (CalcFaceplateFonts.IsLedDisplayReady ? 0.92f : 1f);
+    float fontSize = ImGui.GetFontSize() * (CalcFaceplateFonts.LedDisplayReady ? 0.92f : 1f);
     Vector2 textSize = font.CalcTextSizeA(fontSize, float.MaxValue, 0f, text);
     float padX = 5f * s;
     float padY = 2f * s;
@@ -587,7 +587,7 @@ public static class StudioMnemonicPaint
     Vector2 textPos = new(
       p0.X + (w - textSize.X) * 0.5f,
       p0.Y + (h - textSize.Y) * 0.5f);
-    if (CalcFaceplateFonts.IsLedDisplayReady)
+    if (CalcFaceplateFonts.LedDisplayReady)
     {
       draw.AddText(
         font,
@@ -613,7 +613,7 @@ public static class StudioMnemonicPaint
     float padY = 2f * s;
     float w = 24f * s;
     float h = MathF.Max(16f, ImGui.GetFrameHeight() * 0.88f);
-    ImFontPtr font = CalcFaceplateFonts.IsLedDisplayReady
+    ImFontPtr font = CalcFaceplateFonts.LedDisplayReady
       ? CalcFaceplateFonts.LedDisplay
       : ImGui.GetFont();
 
@@ -655,7 +655,7 @@ public static class StudioMnemonicPaint
       Vector2 textPos = new(
         p0.X + (w - textSize.X) * 0.5f,
         p0.Y + (h - textSize.Y) * 0.5f);
-      if (CalcFaceplateFonts.IsLedDisplayReady)
+      if (CalcFaceplateFonts.LedDisplayReady)
       {
         draw.AddText(
           font,

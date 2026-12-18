@@ -40,8 +40,8 @@ public sealed class StudioCardMetadataTests
     fields.Created = "1974-01-01T00:00:00Z";
 
     Assert.IsTrue(session.TryApplyCardMetadata(fields, out string? applyError), applyError);
-    Assert.IsTrue(session.IsCardMetadataDirty);
-    Assert.IsTrue(session.IsProgramDirty);
+    Assert.IsTrue(session.CardMetadataDirty);
+    Assert.IsTrue(session.ProgramDirty);
     Assert.AreEqual("Studio Meta RoundTrip", session.CardTitle);
     Assert.AreEqual("TeoCalc", session.CardAuthor);
     Assert.AreEqual("Σ+", session.CardStripLabels![0]);
@@ -50,7 +50,7 @@ public sealed class StudioCardMetadataTests
     try
     {
       Assert.IsTrue(session.TrySaveCardProgram(path, out string? saveError), saveError);
-      Assert.IsFalse(session.IsCardMetadataDirty);
+      Assert.IsFalse(session.CardMetadataDirty);
 
       T6xDocument written = T6xCardFormat.ReadFile(path);
       Assert.AreEqual("Studio Meta RoundTrip", written.Title);

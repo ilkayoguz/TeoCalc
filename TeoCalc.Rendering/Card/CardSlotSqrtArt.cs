@@ -19,7 +19,7 @@ public static class CardSlotSqrtArt
 
   public readonly record struct RadicalLayout(float SqrtLeft, float RadicalWidth, float XLeft);
 
-  public static bool IsReady => true;
+  public static bool Ready => true;
 
   public static float MeasureWidth(float xHeight) =>
     xHeight * 1.22f + 1f;

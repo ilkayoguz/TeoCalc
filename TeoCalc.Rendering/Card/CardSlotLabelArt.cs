@@ -21,7 +21,7 @@ public static class CardSlotLabelArt
   private static string AssetsRoot =>
     Path.Combine(FaceplateAssetPaths.ResolveAssetsRoot("T-65"), "CardSlot");
 
-  public static bool IsReady =>
+  public static bool Ready =>
     ClassicFaceplateSvgAssets.CanDrawCardSlotLabels && Labels.All(label => File.Exists(PathFor(label.File)));
 
   public static ClassicFaceplateGlyphs.LabelSize Measure(int column, float fontSize)

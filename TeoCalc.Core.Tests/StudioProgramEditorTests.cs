@@ -396,7 +396,7 @@ public sealed class StudioProgramEditorTests
     try
     {
       Assert.IsTrue(session.TrySaveCardProgram(path, out _), "export baseline");
-      Assert.IsFalse(session.IsProgramDirty);
+      Assert.IsFalse(session.ProgramDirty);
 
       session.SelectedProgramStep = 1;
       Assert.IsTrue(session.TryInsertEmptyProgramLineAtSelection(out string? error), error);
@@ -405,7 +405,7 @@ public sealed class StudioProgramEditorTests
       Assert.AreEqual(0, lines.First(l => l.Index == 1).Code);
       Assert.AreEqual(8, lines.First(l => l.Index == 2).Code);
       Assert.AreEqual(1, session.SelectedProgramStep);
-      Assert.IsTrue(session.IsProgramDirty);
+      Assert.IsTrue(session.ProgramDirty);
     }
     finally
     {
@@ -467,9 +467,9 @@ public sealed class StudioProgramEditorTests
     {
       Assert.IsTrue(session.TrySaveCardProgram(path, out _), "baseline");
       Assert.IsTrue(session.TryApplyProgramCodes([9, 9, 9], out _), "edit");
-      Assert.IsTrue(session.IsProgramDirty);
+      Assert.IsTrue(session.ProgramDirty);
       Assert.IsTrue(session.TryRevertProgramToSnapshot(out string? error), error);
-      Assert.IsFalse(session.IsProgramDirty);
+      Assert.IsFalse(session.ProgramDirty);
       Assert.IsTrue(session.TryGetProgramListing(out IReadOnlyList<ClassicProgramLine> lines));
       CollectionAssert.AreEqual(
         new byte[] { 1, 2, 3 },

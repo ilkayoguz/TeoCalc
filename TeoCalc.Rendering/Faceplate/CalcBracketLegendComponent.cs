@@ -363,13 +363,13 @@ public static class CalcBracketLegendComponent
   }
 
   private static Vector2 MeasureArial(string text, float fontSize) =>
-    CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady
+    CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady
       ? CalcFaceplateFonts.MeasureArialBold(text, fontSize)
       : ImGui.GetFont().CalcTextSizeA(fontSize, float.MaxValue, 0f, text);
 
   private static void DrawArialTop(ImDrawListPtr draw, string text, float x, float y, float fontSize, uint color)
   {
-    if (CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady)
+    if (CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady)
     {
       CalcFaceplateFonts.DrawArialBoldTop(draw, text, x, y, fontSize, color);
       return;

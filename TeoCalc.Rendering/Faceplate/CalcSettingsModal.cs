@@ -29,14 +29,14 @@ public static class CalcSettingsModal
   private static IGLContext? s_shareContext;
   private static CalcExplorerSession? s_boundSession;
 
-  public static bool IsOpen => s_host is { IsClosing: false } || s_pendingOpen;
+  public static bool Open => s_host is { Closing: false } || s_pendingOpen;
 
   /// <summary>Open or focus the Settings OS window. Call from any title-bar gear.</summary>
   public static void RequestOpen(CalcExplorerSession? session = null)
   {
     s_boundSession = session;
 
-    if (s_host is { IsClosing: false })
+    if (s_host is { Closing: false })
     {
       s_host.BindSession(session);
       s_host.Focus();
@@ -74,7 +74,7 @@ public static class CalcSettingsModal
     if (s_host is null)
       return;
 
-    if (s_host.IsClosing)
+    if (s_host.Closing)
     {
       s_host.Dispose();
       s_host = null;
@@ -119,7 +119,7 @@ public static class CalcSettingsModal
       Wire();
     }
 
-    public bool IsClosing => _closeRequested || _window.IsClosing;
+    public bool Closing => _closeRequested || _window.IsClosing;
 
     public static Host Create(IGLContext? sharedContext, CalcExplorerSession? session)
     {

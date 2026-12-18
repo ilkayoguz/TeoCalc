@@ -165,7 +165,7 @@ public sealed class CalcExplorerSession : ICalcExplorerSession, IDisposable
   /// metadata ([General] / [Label]) was edited in Studio. Classic PTR/START/MARK moves alone
   /// do not count (SeekPointer / SST / W/PRGM enter).
   /// </summary>
-  public bool IsProgramDirty =>
+  public bool ProgramDirty =>
     SupportsCardProgram
     && ((_savedProgramSnapshot is not null && !ProgramMatchesSnapshot())
       || _cardMetadataDirty);
@@ -244,7 +244,7 @@ public sealed class CalcExplorerSession : ICalcExplorerSession, IDisposable
 
   public ShiftPreviewController ShiftPreview { get; } = new();
 
-  public bool IsKeyHeld => _mouseKeyHeld || _keyboardKeyHeld;
+  public bool KeyHeld => _mouseKeyHeld || _keyboardKeyHeld;
 
   public event EventHandler<FirmwareDisplayChangedEventArgs>? DisplayChanged
   {
@@ -359,7 +359,7 @@ public sealed class CalcExplorerSession : ICalcExplorerSession, IDisposable
       return;
     }
 
-    _firmware?.SetKeyLineHeld(IsKeyHeld);
+    _firmware?.SetKeyLineHeld(KeyHeld);
   }
 
   public void ReleaseMouseKey()
@@ -461,7 +461,7 @@ public sealed class CalcExplorerSession : ICalcExplorerSession, IDisposable
       return;
     }
 
-    if (!IsProgramDirty)
+    if (!ProgramDirty)
     {
       StudioStatusMessage = "Program matches last saved snapshot.";
       return;
@@ -2479,7 +2479,7 @@ public sealed class CalcExplorerSession : ICalcExplorerSession, IDisposable
 
   public string? CardProfile => _loadedTeoCard?.Profile;
 
-  public bool IsCardMetadataDirty => _cardMetadataDirty;
+  public bool CardMetadataDirty => _cardMetadataDirty;
 
   /// <summary>Bumps when card metadata is replaced from disk / eject (Studio Card tab resync).</summary>
   public int CardMetadataEpoch => _cardMetadataEpoch;

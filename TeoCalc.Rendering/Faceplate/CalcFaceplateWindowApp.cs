@@ -143,7 +143,7 @@ public sealed class CalcFaceplateHost : IDisposable
 
   private float CalcChromeWidth => ChromeWidth + SidePanelWidthPx;
 
-  public bool IsClosing => _closeRequested || _window.IsClosing || _disposed;
+  public bool Closing => _closeRequested || _window.IsClosing || _disposed;
 
   public static CalcFaceplateHost? TryCreate(string modelId, IGLContext? sharedContext, out string status)
   {
@@ -782,10 +782,10 @@ public sealed class CalcFaceplateHost : IDisposable
     // Modal dialogs own pointer drag; do not move the OS host underneath them.
     if (ImGuiModalHost.BlockingUnderlay
         || ImGuiModalHost.Dragging
-        || CalcSettingsModal.IsOpen
+        || CalcSettingsModal.Open
         || CalcRegisterEditor.IsOpen
         || CalcCardFilePicker.IsOpen
-        || CalcAboutModal.IsOpen)
+        || CalcAboutModal.Open)
     {
       _draggingWindow = false;
       _dragMoved = false;
@@ -865,7 +865,7 @@ public sealed class CalcFaceplateHost : IDisposable
 
     bool canStartDrag = onTitleStrip
       || (!CalcFaceplatePointer.IsOverInteractive
-          && !CalcFaceplatePointer.IsOverScrollableUi);
+          && !CalcFaceplatePointer.OverScrollableUi);
     if (!canStartDrag)
     {
       return;

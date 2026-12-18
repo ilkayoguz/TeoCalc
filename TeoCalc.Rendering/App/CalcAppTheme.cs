@@ -23,7 +23,7 @@ public static class CalcAppTheme
 
   public static ThemeAppearance Appearance => Service.Appearance;
 
-  public static bool IsDarkChrome =>
+  public static bool DarkChrome =>
     _service is not null && _service.Appearance == ThemeAppearance.Dark;
 
   public static AppThemePreference Preference => Service.Preference;

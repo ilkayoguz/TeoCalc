@@ -43,7 +43,7 @@ internal static class CalcWindowIcon
 
     foreach (string origin in origins)
     {
-      if (!TeoBrandRasterGate.TryLoadRgba(origin, CalcAppTheme.IsDarkChrome, out int width, out int height, out byte[] rgba))
+      if (!TeoBrandRasterGate.TryLoadRgba(origin, CalcAppTheme.DarkChrome, out int width, out int height, out byte[] rgba))
         continue;
       RawImage raw = new(width, height, new Memory<byte>(rgba));
       window.SetWindowIcon(ref raw);

@@ -134,7 +134,7 @@ public static class CalcLogoPanelComponent
     float fontSize,
     uint ink)
   {
-    if (CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady)
+    if (CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady)
     {
       CalcFaceplateFonts.FontInkBounds bounds = CalcFaceplateFonts.MeasureArialBoldInk(text, fontSize);
       float plateMidY = (bandTop + bandBottom) * 0.5f;
@@ -150,7 +150,7 @@ public static class CalcLogoPanelComponent
   }
 
   private static float MeasureLabel(string text, float fontSize) =>
-    CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady
+    CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady
       ? CalcFaceplateFonts.MeasureArialBold(text, fontSize).X
       : ImGui.GetFont().CalcTextSizeA(fontSize, float.MaxValue, 0f, text).X;
 

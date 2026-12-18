@@ -31,7 +31,7 @@ public static class CalcChassisRenderer
     uint ink = color ?? CalcChassisPalette.FooterText;
 
     float fontSize = plateHeight * 0.42f;
-    if (CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady)
+    if (CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady)
     {
       CalcFaceplateFonts.FontInkBounds inkBounds = CalcFaceplateFonts.MeasureArialBoldInk(brandLine, fontSize);
       float width = CalcFaceplateFonts.MeasureArialBold(brandLine, fontSize).X;
@@ -49,7 +49,7 @@ public static class CalcChassisRenderer
   }
 
   private static Vector2 MeasureBrandArial(string text, float fontSize) =>
-    CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady
+    CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady
       ? CalcFaceplateFonts.MeasureArialBold(text, fontSize)
       : ImGui.GetFont().CalcTextSizeA(fontSize, float.MaxValue, 0f, text);
 
@@ -485,7 +485,7 @@ public static class CalcChassisRenderer
       return;
     }
 
-    ImFontPtr font = CalcFaceplateFonts.IsReady ? CalcFaceplateFonts.SansBold : ImGui.GetFont();
+    ImFontPtr font = CalcFaceplateFonts.Ready ? CalcFaceplateFonts.SansBold : ImGui.GetFont();
     Vector2 size = font.CalcTextSizeA(fontSize, float.MaxValue, 0f, text);
     float x = rightAligned ? anchor.X - size.X : anchor.X;
     float y = anchor.Y - size.Y * 0.5f;

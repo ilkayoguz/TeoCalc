@@ -19,7 +19,7 @@ public static class CalcFaceplatePointer
   /// True when the mouse is over a scrollable side-panel / Studio ImGui region.
   /// Host window drag must not steal wheel or drag-to-scroll from these children.
   /// </summary>
-  public static bool IsOverScrollableUi { get; private set; }
+  public static bool OverScrollableUi { get; private set; }
 
   /// <summary>MouseWheel captured right after <c>NewFrame</c> (before EndFrame zeros it).</summary>
   private static float s_frameWheelY;
@@ -116,15 +116,15 @@ public static class CalcFaceplatePointer
   public static void BeginFrame()
   {
     // Remember last frame’s scrollable hover before clearing (NewFrame already ran).
-    s_wasOverScrollableUi = IsOverScrollableUi;
+    s_wasOverScrollableUi = OverScrollableUi;
     _cursor = StandardCursor.Default;
     IsOverInteractive = false;
     ImGuiModalHost.BeginFrame();
-    IsOverScrollableUi = false;
+    OverScrollableUi = false;
   }
 
   /// <summary>Mark the current hover as a scrollable Studio / side-panel child.</summary>
-  public static void MarkScrollableUiHovered() => IsOverScrollableUi = true;
+  public static void MarkScrollableUiHovered() => OverScrollableUi = true;
 
   /// <summary>
   /// Subscribe to the faceplate window’s mouse scroll so Studio can pan even when

@@ -17,9 +17,9 @@ public static class StudioPaneSync
   private static int s_followFcStep = -1;
   private static int s_followCodeStep = -1;
 
-  public static bool IsApplyingFromFlowchart => s_applyingPeer == ApplyingPeer.Flowchart;
+  public static bool ApplyingFromFlowchart => s_applyingPeer == ApplyingPeer.Flowchart;
 
-  public static bool IsApplyingFromCode => s_applyingPeer == ApplyingPeer.Code;
+  public static bool ApplyingFromCode => s_applyingPeer == ApplyingPeer.Code;
 
   /// <summary>Which Studio pane last received an explicit click (drives F10/F11 grain).</summary>
   public static StudioFocus Focus { get; private set; } = StudioFocus.Code;
@@ -37,7 +37,7 @@ public static class StudioPaneSync
   public static void OnCodeSelected(int step)
   {
     NoteCodeFocus();
-    if (!IsApplyingFromFlowchart)
+    if (!ApplyingFromFlowchart)
     {
       s_followFcStep = step;
     }
@@ -46,7 +46,7 @@ public static class StudioPaneSync
   public static void OnFlowchartSelected(int step)
   {
     NoteFlowchartFocus();
-    if (!IsApplyingFromCode)
+    if (!ApplyingFromCode)
     {
       s_followCodeStep = step;
     }
@@ -58,12 +58,12 @@ public static class StudioPaneSync
   /// </summary>
   public static void FollowPointer(int step)
   {
-    if (!IsApplyingFromFlowchart)
+    if (!ApplyingFromFlowchart)
     {
       s_followFcStep = step;
     }
 
-    if (!IsApplyingFromCode)
+    if (!ApplyingFromCode)
     {
       s_followCodeStep = step;
     }
@@ -71,7 +71,7 @@ public static class StudioPaneSync
 
   public static void OnCodeScrolled(int step)
   {
-    if (!IsApplyingFromFlowchart)
+    if (!ApplyingFromFlowchart)
     {
       s_followFcStep = step;
     }
@@ -79,7 +79,7 @@ public static class StudioPaneSync
 
   public static void OnFlowchartScrolled(int step)
   {
-    if (!IsApplyingFromCode)
+    if (!ApplyingFromCode)
     {
       s_followCodeStep = step;
     }

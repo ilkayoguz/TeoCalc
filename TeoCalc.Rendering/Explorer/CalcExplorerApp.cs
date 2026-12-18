@@ -323,7 +323,7 @@ public static class CalcExplorerApp
 
       for (int i = OpenCalculators.Count - 1; i >= 0; i--)
       {
-        if (OpenCalculators[i].IsClosing)
+        if (OpenCalculators[i].Closing)
         {
           OpenCalculators[i].Dispose();
           OpenCalculators.RemoveAt(i);
@@ -340,7 +340,7 @@ public static class CalcExplorerApp
 
       foreach (CalcFaceplateHost host in OpenCalculators)
       {
-        if (!host.IsClosing)
+        if (!host.Closing)
         {
           host.PumpUpdate();
           host.PumpRender();
@@ -405,8 +405,8 @@ public static class CalcExplorerApp
 
     if (ImGuiModalHost.BlockingUnderlay
         || ImGuiModalHost.Dragging
-        || CalcSettingsModal.IsOpen
-        || CalcAboutModal.IsOpen)
+        || CalcSettingsModal.Open
+        || CalcAboutModal.Open)
     {
       _draggingWindow = false;
       _dragMoved = false;

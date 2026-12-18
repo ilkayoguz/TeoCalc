@@ -25,9 +25,9 @@ public static class CalcModernSvgAssets
   private static string TeoMarkOriginPath => TeoCalcPaths.ResourcePath("Engine/Shared/Assets/TeoMark.svg");
 
   private static string TeoMarkPath =>
-    TeoBrandRasterGate.PickExisting(TeoMarkOriginPath, CalcAppTheme.IsDarkChrome);
+    TeoBrandRasterGate.PickExisting(TeoMarkOriginPath, CalcAppTheme.DarkChrome);
 
-  public static bool IsReady => Cache.IsInitialized && (File.Exists(TeoMarkPath) || File.Exists(HpMarkPath));
+  public static bool Ready => Cache.IsInitialized && (File.Exists(TeoMarkPath) || File.Exists(HpMarkPath));
 
   public static void TryInitialize(GL gl) => Cache.Initialize(gl);
 

@@ -351,7 +351,7 @@ public static class CalcButton
   {
     float fontSize = CalcFaceplateTypography.EnterPrimary(scale);
     string enterText = "ENTER";
-    Vector2 textSize = CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady
+    Vector2 textSize = CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady
       ? CalcFaceplateFonts.MeasureArialBold(enterText, fontSize)
       : ImGui.GetFont().CalcTextSizeA(fontSize, float.MaxValue, 0f, enterText);
     float arrowWidth = fontSize * 0.38f;
@@ -365,7 +365,7 @@ public static class CalcButton
     float startX = centerX - totalWidth * 0.5f;
     float y = centerY - totalHeight * 0.5f;
 
-    if (CalcFaceplateFonts.IsArialBoldReady || CalcFaceplateFonts.IsArialReady)
+    if (CalcFaceplateFonts.ArialBoldReady || CalcFaceplateFonts.ArialReady)
     {
       CalcFaceplateFonts.DrawArialBoldTop(draw, enterText, startX, y, fontSize, ink);
     }

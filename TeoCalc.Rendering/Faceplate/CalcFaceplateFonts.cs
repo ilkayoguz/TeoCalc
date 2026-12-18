@@ -75,17 +75,17 @@ public static class CalcFaceplateFonts
     }
   }
 
-  public static bool IsReady => Current.SansReady;
+  public static bool Ready => Current.SansReady;
 
-  public static bool IsUiReady => Current.UiReady;
+  public static bool UiReady => Current.UiReady;
 
-  public static bool IsMathReady => Current.MathReady;
+  public static bool MathReady => Current.MathReady;
 
-  public static bool IsArialReady => Current.ArialReady;
+  public static bool ArialReady => Current.ArialReady;
 
-  public static bool IsArialBoldReady => Current.ArialBoldReady;
+  public static bool ArialBoldReady => Current.ArialBoldReady;
 
-  public static bool IsLedDisplayReady => Current.LedReady;
+  public static bool LedDisplayReady => Current.LedReady;
 
   public const string PiGlyph = "\u03c0";
 
@@ -225,16 +225,16 @@ public static class CalcFaceplateFonts
 
   public static float DrawPiTop(ImDrawListPtr draw, float x, float topY, float size, uint color)
   {
-    if (IsArialBoldReady)
+    if (ArialBoldReady)
       return DrawArialBoldTop(draw, PiGlyph, x, topY, size, color);
-    if (IsArialReady)
+    if (ArialReady)
       return DrawArialTop(draw, PiGlyph, x, topY, size, color);
     return DrawSansTop(draw, PiGlyph, x, topY, size, color);
   }
 
   public static Vector2 MeasurePi(float size) =>
-    IsArialBoldReady ? MeasureArialBold(PiGlyph, size)
-    : IsArialReady ? MeasureArial(PiGlyph, size)
+    ArialBoldReady ? MeasureArialBold(PiGlyph, size)
+    : ArialReady ? MeasureArial(PiGlyph, size)
     : MeasureSans(PiGlyph, size);
 
   public static Vector2 MeasureSans(string text, float size) =>
@@ -256,10 +256,10 @@ public static class CalcFaceplateFonts
   }
 
   public static float MathWidth(string text, float size) =>
-    IsMathReady ? MeasureMath(text, size).X : ImGui.GetFont().CalcTextSizeA(size, float.MaxValue, 0f, text).X;
+    MathReady ? MeasureMath(text, size).X : ImGui.GetFont().CalcTextSizeA(size, float.MaxValue, 0f, text).X;
 
   public static float SansWidth(string text, float size) =>
-    IsReady ? MeasureSans(text, size).X : ImGui.GetFont().CalcTextSizeA(size, float.MaxValue, 0f, text).X;
+    Ready ? MeasureSans(text, size).X : ImGui.GetFont().CalcTextSizeA(size, float.MaxValue, 0f, text).X;
 
   public static Vector2 MeasureArial(string text, float size) =>
     Arial.CalcTextSizeA(size, float.MaxValue, 0f, text);
@@ -274,7 +274,7 @@ public static class CalcFaceplateFonts
     ArialBold.CalcTextSizeA(size, float.MaxValue, 0f, text);
 
   public static float ArialBoldWidth(string text, float size) =>
-    IsArialBoldReady || IsArialReady ? MeasureArialBold(text, size).X : ImGui.GetFont().CalcTextSizeA(size, float.MaxValue, 0f, text).X;
+    ArialBoldReady || ArialReady ? MeasureArialBold(text, size).X : ImGui.GetFont().CalcTextSizeA(size, float.MaxValue, 0f, text).X;
 
   public static float DrawArialBoldTop(ImDrawListPtr draw, string text, float x, float topY, float size, uint color)
   {
@@ -290,13 +290,13 @@ public static class CalcFaceplateFonts
   }
 
   public static FontInkBounds MeasureArialBoldInk(string text, float size) =>
-    MeasureInkBounds(ArialBold, size, IsArialBoldReady || IsArialReady, text);
+    MeasureInkBounds(ArialBold, size, ArialBoldReady || ArialReady, text);
 
   public static FontInkBounds MeasureMathInk(string text, float size) =>
-    MeasureInkBounds(MathItalic, size, IsMathReady, text);
+    MeasureInkBounds(MathItalic, size, MathReady, text);
 
   public static FontInkBounds MeasureLedInk(string text, float size) =>
-    MeasureInkBounds(LedDisplay, size, IsLedDisplayReady, text);
+    MeasureInkBounds(LedDisplay, size, LedDisplayReady, text);
 
   public static FontInkBounds MeasureFontInk(ImFontPtr font, float size, string text) =>
     MeasureInkBounds(font, size, ready: true, text);
@@ -392,7 +392,7 @@ public static class CalcFaceplateFonts
     if (string.IsNullOrEmpty(text))
       return 0f;
 
-    ImFontPtr font = IsArialBoldReady || IsArialReady ? ArialBold : ImGui.GetFont();
+    ImFontPtr font = ArialBoldReady || ArialReady ? ArialBold : ImGui.GetFont();
     if (text.Length == 1)
     {
       draw.AddText(font, size, new Vector2(leftX, topY), color, text);

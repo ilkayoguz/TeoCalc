@@ -26,7 +26,7 @@ public static class CalcBodyComponent
       return;
     }
 
-    if (ClassicFaceplateSvgAssets.UseBodyChrome && ClassicFaceplateSvgAssets.IsReady)
+    if (ClassicFaceplateSvgAssets.UseBodyChrome && ClassicFaceplateSvgAssets.Ready)
     {
       ClassicFaceplateSvgAssets.DrawBody(draw, origin, metrics);
       if (!skipText)

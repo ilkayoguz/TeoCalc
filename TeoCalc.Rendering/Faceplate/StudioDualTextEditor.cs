@@ -36,7 +36,7 @@ public static class StudioDualTextEditor
   private static IReadOnlyList<string>? s_machineCache;
   private static string s_candidateCacheKey = string.Empty;
 
-  public static bool IsDirty => s_dirty;
+  public static bool Dirty => s_dirty;
 
   public static void Draw(Session session)
   {

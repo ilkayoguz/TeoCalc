@@ -19,7 +19,7 @@ public static class CalcAboutModal
 
   public static void RequestOpen() => s_pendingOpen = true;
 
-  public static bool IsOpen => s_open || s_pendingOpen;
+  public static bool Open => s_open || s_pendingOpen;
 
   public static void PrepareOpen()
   {

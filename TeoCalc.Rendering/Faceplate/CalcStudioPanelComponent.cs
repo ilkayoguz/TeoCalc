@@ -155,7 +155,7 @@ public static class CalcStudioPanelComponent
           ImGui.EndTabItem();
         }
 
-        if (ImGui.BeginTabItem(StudioDualTextEditor.IsDirty ? "Text*" : "Text"))
+        if (ImGui.BeginTabItem(StudioDualTextEditor.Dirty ? "Text*" : "Text"))
         {
           s_studioMainTab = 1;
           ImGui.EndTabItem();
@@ -173,7 +173,7 @@ public static class CalcStudioPanelComponent
           ImGui.EndTabItem();
         }
 
-        if (ImGui.BeginTabItem(session.IsCardMetadataDirty ? "Card*" : "Card"))
+        if (ImGui.BeginTabItem(session.CardMetadataDirty ? "Card*" : "Card"))
         {
           s_studioMainTab = 4;
           ImGui.EndTabItem();
@@ -365,7 +365,7 @@ public static class CalcStudioPanelComponent
     // One VS-like strip: card I/O + clipboard left, debug transport right.
     CalcStudioChromeStyle.PushToolbar();
 
-    bool showSave = canLoadSaveCard && (session.ProgramMode || session.IsProgramDirty);
+    bool showSave = canLoadSaveCard && (session.ProgramMode || session.ProgramDirty);
     if (!canLoadSaveCard)
     {
       ImGui.TextDisabled("No program memory");
@@ -391,7 +391,7 @@ public static class CalcStudioPanelComponent
       if (showSave)
       {
         ImGui.SameLine();
-        if (ImGui.Button(session.IsProgramDirty ? "Save*" : "Save"))
+        if (ImGui.Button(session.ProgramDirty ? "Save*" : "Save"))
         {
           if (TryBeginStudioSave(session, ref cardPathBuffer, saveCard, out string status))
           {
@@ -452,7 +452,7 @@ public static class CalcStudioPanelComponent
       ImGui.TextDisabled(cardLabel);
     }
 
-    if (session.IsProgramDirty)
+    if (session.ProgramDirty)
     {
       ImGui.SameLine();
       ImGui.TextColored(new Vector4(0.95f, 0.75f, 0.35f, 1f), "unsaved");
