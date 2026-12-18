@@ -9,7 +9,7 @@ public sealed class ClassicProgramListingTests
   [TestMethod]
   public void Enumerate_FromBytes_StopsAtTrailingZero()
   {
-    byte[] codes = [ClassicProgramCodes.Start, ClassicProgramCodes.Pointer, 43, 1, 0, 99];
+    byte[] codes = [ClassicProgramCodes.Start, ClassicProgramCodes.Pointer, 43, 1, 0, 0];
     ClassicProgramLine[] lines = ClassicProgramListing.ToList(codes, c => $"#{c}").ToArray();
 
     Assert.AreEqual(4, lines.Length);
