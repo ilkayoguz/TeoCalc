@@ -783,8 +783,8 @@ public sealed class CalcFaceplateHost : IDisposable
     if (ImGuiModalHost.BlockingUnderlay
         || ImGuiModalHost.Dragging
         || CalcSettingsModal.Open
-        || CalcRegisterEditor.IsOpen
-        || CalcCardFilePicker.IsOpen
+        || CalcRegisterEditor.Open
+        || CalcCardFilePicker.Open
         || CalcAboutModal.Open)
     {
       _draggingWindow = false;

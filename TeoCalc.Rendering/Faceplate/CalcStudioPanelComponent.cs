@@ -382,7 +382,7 @@ public static class CalcStudioPanelComponent
           initialDir = CalcCardPanelComponent.DefaultCardsDirectory();
         }
 
-        CalcCardFilePicker.Open(initialDir);
+        CalcCardFilePicker.RequestOpen(initialDir);
       }
 
       ImGui.PopFont();
@@ -1470,7 +1470,7 @@ public static class CalcStudioPanelComponent
     {
       if (session.TryGetLiveRegisters(out IReadOnlyList<double> regs))
       {
-        CalcRegisterEditor.Open(regs);
+        CalcRegisterEditor.RequestOpen(regs);
       }
     }
 
@@ -1526,7 +1526,7 @@ public static class CalcStudioPanelComponent
       _ = ImGui.InvisibleButton($"##reg-chip-{r}", chipSize);
       if (ImGui.IsItemHovered() && ImGui.IsMouseDoubleClicked(ImGuiMouseButton.Left))
       {
-        CalcRegisterEditor.Open(regs, focusRegister: r);
+        CalcRegisterEditor.RequestOpen(regs, focusRegister: r);
       }
 
       if (ImGui.IsItemHovered())

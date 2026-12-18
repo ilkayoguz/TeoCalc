@@ -29,9 +29,9 @@ public static class CalcCardFilePicker
     ".t6x",
   ];
 
-  public static bool IsOpen => s_open || s_requestOpen;
+  public static bool Open => s_open || s_requestOpen;
 
-  public static void Open(string? initialDirectory)
+  public static void RequestOpen(string? initialDirectory)
   {
     string dir = initialDirectory ?? string.Empty;
     if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir))

@@ -14,9 +14,9 @@ public static class CalcRegisterEditor
   private static readonly string[] s_fields = new string[10];
   private static int s_focusRegister = -1;
 
-  public static bool IsOpen => s_open || s_requestOpen;
+  public static bool Open => s_open || s_requestOpen;
 
-  public static void Open(IReadOnlyList<double> registers, int focusRegister = -1)
+  public static void RequestOpen(IReadOnlyList<double> registers, int focusRegister = -1)
   {
     for (int i = 0; i < s_fields.Length; i++)
     {
